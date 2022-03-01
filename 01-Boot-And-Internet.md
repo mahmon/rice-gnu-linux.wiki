@@ -1,9 +1,11 @@
 ## Arch installation image
 Use the link below to download and arch installation image:
+
 [https://archlinux.org/download/](https://archlinux.org/download/)
 
 ## Prepare an installation medium
 The page linked below gives instructions on how to create an Arch Linux Installer USB drive. Note, when you have any issues remember the phrase ‘check the wiki’!
+
 [https://wiki.archlinux.org/title/USB_flash_installation_medium](https://wiki.archlinux.org/title/USB_flash_installation_medium)
 
 ## Boot the live environment
