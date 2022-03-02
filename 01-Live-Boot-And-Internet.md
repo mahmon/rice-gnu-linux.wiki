@@ -1,20 +1,20 @@
-## Objectives
-By booting into archlinux from a usb drive we can gain experience of the command line and be ready to prepare the system for partitioning and installation.
+## Objective
+By booting into archlinux from a usb drive we can gain experience of the command line and be ready to prepare the system for partitioning and installation. Main aims:
 - Boot to a live archlinux environment
 - Connect to the internet via the command line
 
 ## Arch installation image
-Use the link below to download and arch installation image:
+Use the link below to download an arch installation image:
 
 [https://archlinux.org/download/](https://archlinux.org/download/)
 
-## Prepare an installation medium
+## Prepare installation medium
 The page linked below gives instructions on how to create an Arch Linux Installer USB drive. Note, when you have any issues remember the phrase ‘check the wiki’!
 
 [https://wiki.archlinux.org/title/USB_flash_installation_medium](https://wiki.archlinux.org/title/USB_flash_installation_medium)
 
-## Boot the live environment
-Insert the USB, boot your PC and enter bios. Disable secure boot and, if possible, set UEFI mode only; no hybrid CSM or legacy boot. Make sure that the USB has boot priority.
+## Boot to the live environment
+Insert the USB, boot your PC and enter the bios. Disable secure boot and, if possible, set UEFI mode only; no hybrid CSM or legacy boot. Make sure that the USB has boot priority then exit bios.
 
 ## Set the console keyboard layout
 Once Archlinux launches, type a few special symbols such as @ and # to check you have the correct keyboard layout loaded. If not you can change it with the `loadkeys` command. For example uk keyboard:
@@ -34,16 +34,16 @@ clear
 ```
 
 ## Connect to the internet, via ethernet
-Follow this method if you have an ethernet cable which can reach your router, alternatively see the [Wi-Fi](#Wi-Fi-Alternative) method below. Connect an ethernet cable to your PC and router. Check network card is listed and up
+Follow this method if you have an ethernet cable which can reach your router, or see the [Wi-Fi Alternative](#Wi-Fi-Alternative) method below. Connect an ethernet cable to your PC and router. Check network card is listed and up
 ```
 ip link
 ```
 
-If the device is down, set it to up with the command below. Swap device for your network card’s ID (you do not need the <> brackets)
+Check the output immediately after the device id, for example `<NO-CARRIER,BROADCAST,MULTICAST,DOWN>`. If the device is down, set it to up with the command below. Swap device for your network card’s ID (you do not need the <> brackets)
 ```
 ip link set <device> up
 ```
-
+ 
 Check your device has an ip address (look for INET value, e.g 192.168.1.124)
 ```
 ip addr
