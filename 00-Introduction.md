@@ -10,3 +10,7 @@ To record a process for the complete beginner to get started with GNU/Linux. Thi
 ## Prerequisites
 - A spare PC or laptop
 - Time and patience
+
+----
+[next](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet)
+

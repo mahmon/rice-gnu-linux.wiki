@@ -87,3 +87,6 @@ ping google.com
 
 Exit ping utility with CTRL + C
 
+----
+[previous](https://github.com/mahmon/rice-gnu-linux/wiki/00-Introduction) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet)
+
