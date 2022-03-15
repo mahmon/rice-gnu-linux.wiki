@@ -68,7 +68,7 @@ device list
 ```
 
 Once you have the card ID the following commands can be used to scan for your Wi-Fi network and then connect to it
-```bash
+```
 station <device> scan
 station <device> get-networks
 station <device> connect <network ssid> 
