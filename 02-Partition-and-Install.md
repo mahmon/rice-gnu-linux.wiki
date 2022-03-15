@@ -10,5 +10,5 @@ code block
 ```
 
 ----
-[previous](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet)
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/0X) >
 
