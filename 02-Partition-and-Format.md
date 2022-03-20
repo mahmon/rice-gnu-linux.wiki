@@ -155,15 +155,16 @@ fdisk -l /dev/sda -o device,size,type
 
 Check new partition table matches the table below
 
-Device | Size | Type
-dev/sda1 | 1000M | EFI System
-dev/sda2 | 8G | Linux swap
-dev/sda3 | 30G | Linux filesystem
-dev/sda4 | 30G | Linux filesystem
-dev/sda5 | 1000M | Linux filesystem
-dev/sda6 | 1000M | Linux filesystem
-dev/sda7 | 1000M | Linux filesystem
-dev/sda8 | All remaining space | Linux filesystem
+|Device | Size | Type |
+|:---   |  ---:|:--- |
+|dev/sda1 | 1000M | EFI System |
+|dev/sda2 | 8G | Linux swap |
+|dev/sda3 | 30G | Linux filesystem |
+|dev/sda4 | 30G | Linux filesystem |
+|dev/sda5 | 1000M | Linux filesystem |
+|dev/sda6 | 1000M | Linux filesystem |
+|dev/sda7 | 1000M | Linux filesystem |
+|dev/sda8 | All remaining space | Linux filesystem |
 
 ## Format the partitions
 Format EFI partition as FAT 32, naming it ESP (short for EFI System Partition)
