@@ -1,7 +1,7 @@
 _Make sure you are continuing from previous section; booted into a live Archlinux environment and connected to the internet._
 
 ## Objectives
-Partition the hard drive to run multiple operating systems and format the partitinos. By formatting and partitioning from the command line we can gain more experience working in the CLI (command line interface)
+Partition the hard drive to run multiple operating systems and format the partitions. By formatting and partitioning from the command line we can gain more experience working in the CLI (command line interface)
 - Partition disk using fdisk CLI utility
 - Format partitions to relevant file systems
 - Label the partitions
@@ -46,6 +46,7 @@ fdisk /dev/sda
 ```
 
 **Boot partition**
+
 Create new partition
 ```
 n
@@ -72,6 +73,7 @@ EFI System
 ```
 
 **Swap partition**
+
 Create new partition
 ```
 n
@@ -102,6 +104,7 @@ Linux swap
 ```
 
 **ROOT partition 1**
+
 Create new partition
 ```
 n
@@ -133,7 +136,7 @@ Linux filesystem
 
 _Repeat the ROOT section to create a second +30G partition and 3 further +1000M partitions, making sure to set each one as linux filesystem._
 
-_Make one more ROOT partition that uses all the remaining space (press return for last sector setting to select all remaining space)._
+_Make one more ROOT partition that uses all the remaining space (press return for last sector to select all remaining space)._
 
 _This gives two 30G partitions for the dual boot set up, one to be used for installing Archlinux, the other to be used for installing Ubuntu._
 
@@ -151,6 +154,7 @@ fdisk -l /dev/sda -o device,size,type
 ```
 
 Check new partition table matches the table below
+
 Device | Size | Type
 dev/sda1 | 1000M | EFI System
 dev/sda2 | 8G | Linux swap
@@ -162,17 +166,17 @@ dev/sda7 | 1000M | Linux filesystem
 dev/sda8 | All remaining space | Linux filesystem
 
 ## Format the partitions
-Format EFI partition as FAT 32
+Format EFI partition as FAT 32, naming it ESP (short for EFI System Partition)
 ```
 mkfs.fat -F 32 -n ESP /dev/sda1
 ```
 
-Format swap partition as swap
+Format swap partition as swap, naming it SWAP
 ```
 mkswap -L SWAP /dev/sda2
 ```
 
-Format all other partitions as Ext4
+Format all other partitions as Ext4, naming them accordingly
 ```
 mkfs.ext4 -L Archlinux /dev/sda3
 mkfs.ext4 -L Ubuntu /dev/sda4
