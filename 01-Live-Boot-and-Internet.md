@@ -1,4 +1,4 @@
-## Objective
+## Objectives
 By booting into Archlinux from a usb drive we can gain experience of the command line and be ready to prepare the system for partitioning and installation. Main aims:
 - Boot to a live Archlinux environment
 - Connect to the internet via the command line
