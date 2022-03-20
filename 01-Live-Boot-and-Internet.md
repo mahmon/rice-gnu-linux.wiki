@@ -1,15 +1,15 @@
 ## Objective
-By booting into archlinux from a usb drive we can gain experience of the command line and be ready to prepare the system for partitioning and installation. Main aims:
-- Boot to a live archlinux environment
+By booting into Archlinux from a usb drive we can gain experience of the command line and be ready to prepare the system for partitioning and installation. Main aims:
+- Boot to a live Archlinux environment
 - Connect to the internet via the command line
 
-## Arch installation image
-Use the link below to download an arch installation image:
+## Archlinux installation image
+Use the link below to download an Archlinux installation image:
 
 [https://archlinux.org/download/](https://archlinux.org/download/)
 
 ## Prepare installation medium
-The page linked below gives instructions on how to create an Arch Linux Installer USB drive. Note, when you have any issues remember the phrase ‘check the wiki’!
+The page linked below gives instructions on how to create an Archlinux Installer USB drive. Note, when you have any issues remember the phrase ‘check the wiki’!
 
 [https://wiki.archlinux.org/title/USB_flash_installation_medium](https://wiki.archlinux.org/title/USB_flash_installation_medium)
 
@@ -17,7 +17,7 @@ The page linked below gives instructions on how to create an Arch Linux Installe
 Insert the USB, boot your PC and enter the bios. Disable secure boot and, if possible, set UEFI mode only; no hybrid CSM or legacy boot. Make sure that the USB has boot priority then exit bios.
 
 ## Set the console keyboard layout
-Once Archlinux launches, type a few special symbols such as @ and # to check you have the correct keyboard layout loaded. If not you can change it with the `loadkeys` command. For example uk keyboard:
+Once Archlinux launches, type a few special symbols such as @ and # to check you have the correct keyboard layout loaded. If not you can change it with the `loadkeys` command. For example to load a uk keyboard layout:
 ```
 loadkeys uk
 ```
@@ -62,7 +62,7 @@ Use the iwd command line program to connect to wifi. Launch with command `iwctl`
 iwctl
 ```
 
-This will put you into iwd command mode, get the name of your wife card first (for example wlan0)
+This will put you into iwd command mode, get the name of your Wi-Fi card first (for example wlan0)
 ```
 device list
 ```
@@ -88,5 +88,5 @@ ping google.com
 Exit ping utility with CTRL + C
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/00-Introduction) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/02-Partition-and-Install) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/00-Introduction) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/02-Partition-and-Format) >
 
