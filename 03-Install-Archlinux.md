@@ -13,9 +13,12 @@ mount /dev/sda1 /mnt/boot
 ```
 
 ## Mount SWAP partition
+```
 swapon /dev/sda2
 ```
-Mount ROOT partition
+
+## Mount ROOT partition
+```
 mount /dev/sda3 /mnt
 ```
 
@@ -121,6 +124,23 @@ Set the root password
 ```
 passwd
 ```
+
+## Install rEFInd
+Install the refind boot manager
+```
+pacman -S refind
+```
+Run the included script to set up refind as default boot manager
+```
+refind-install
+```
+
+The system should now launch refind on the next boot. If not check the boot order with efibootmgr, with no flags it will display the boot order. Use the following command to change the boot order if required (replace xyz with the four digit boot code)
+```
+efibootmgr -o XXXX,YYYY,ZZZZ
+```
+
+If this keeps getting overwritten back to the defaults, check through your BIOS settings, there may be an area there to set the UEFI boot order.
 
 ## Reboot
 Exit the chroot environment
