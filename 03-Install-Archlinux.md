@@ -130,17 +130,31 @@ Install the refind boot manager
 ```
 pacman -S refind
 ```
+
 Run the included script to set up refind as default boot manager
 ```
 refind-install
 ```
 
-The system should now launch refind on the next boot. If not check the boot order with efibootmgr, with no flags it will display the boot order. Use the following command to change the boot order if required (replace xyz with the four digit boot code)
+This creates a file `/boot/refind_linux.conf`. As you are running in chroot it will contain the kernel options for the live usb not the root partition, this needs changing.
+
+First check that the /boot folder contains files `initramfs-linux.img` and `vmlinuz-linux`. If they are missing reinstall the kernel
 ```
-efibootmgr -o XXXX,YYYY,ZZZZ
+pacman -S linux
 ```
 
-If this keeps getting overwritten back to the defaults, check through your BIOS settings, there may be an area there to set the UEFI boot order.
+Then use lsblk to get the partition id for the root partition, where GNU/Linux is installed
+```
+lsblk -o name,PARTUUID
+```
+
+Edit refind_linux.conf with correct parameters.
+```
+vim /boot/refind_linux.conf 
+"Boot using default options"	"root=PARTUUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx rw initrd=initramfs-linux.img"
+```
+
+The system should now launch refind on the next boot. You may need to make some changes to your BIOS settings to get this to work.
 
 ## Reboot
 Exit the chroot environment
