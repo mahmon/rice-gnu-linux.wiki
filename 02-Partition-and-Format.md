@@ -211,5 +211,5 @@ fdisk -l /dev/sda -o device,name,size,type
 _If you need to update these later you may need to use e2label, fatlabel or gdisk_
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/03-Install-Archlinux) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/03-Install-Base-Archlinux) >
 

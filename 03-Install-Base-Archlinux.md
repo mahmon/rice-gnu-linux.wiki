@@ -6,20 +6,20 @@ Install a very minimal Archlinux on the first partition whilst continuing to onl
 - Reboot and login as root to fresh installation of Archlinux
 
 ## Mount the file systems
+Mount ROOT partition
+```
+mount /dev/sda3 /mnt
+```
+
 Mount BOOT partition
 ```
 mkdir /mnt/boot
 mount /dev/sda1 /mnt/boot
 ```
 
-## Mount SWAP partition
+Mount SWAP partition
 ```
 swapon /dev/sda2
-```
-
-## Mount ROOT partition
-```
-mount /dev/sda3 /mnt
 ```
 
 ## Install essential packages
@@ -138,20 +138,20 @@ refind-install
 
 This creates a file `/boot/refind_linux.conf`. As you are running in chroot it will contain the kernel options for the live usb not the root partition, this needs changing.
 
-First check that the /boot folder contains files `initramfs-linux.img` and `vmlinuz-linux`. If they are missing reinstall the kernel
+First check that the `/boot` folder contains files `initramfs-linux.img` and `vmlinuz-linux`. If they are missing reinstall the kernel
 ```
 pacman -S linux
 ```
 
-Then use lsblk to get the partition id for the root partition, where GNU/Linux is installed
+Then use lsblk to get the partition id for the root partition, this is where GNU/Linux is installed
 ```
 lsblk -o name,PARTUUID
 ```
 
-Edit refind_linux.conf with correct parameters.
+Edit `refind_linux.conf` with correct parameters (replace the Xs with your PARTUUID).
 ```
 vim /boot/refind_linux.conf 
-"Boot using default options"	"root=PARTUUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx rw initrd=initramfs-linux.img"
+"Boot using default options"	"root=PARTUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX rw initrd=initramfs-linux.img"
 ```
 
 The system should now launch refind on the next boot. You may need to make some changes to your BIOS settings to get this to work.
@@ -165,7 +165,7 @@ Shutdown the machine
 ```
 shutdown now
 ```
-Remove the live USB, then reboot, you may need to adjust boot options in your BIOS settings
+Remove the live USB, then reboot, remember you may need to adjust boot options in your BIOS settings
 
 ## Login 
 Login as root
