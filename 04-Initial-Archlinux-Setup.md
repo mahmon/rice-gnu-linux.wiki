@@ -1,13 +1,13 @@
 _Make sure you are continuing from previous section; booted Archlinux from your hard drive, logged in as root and connected to the internet via ethernet._
 
 ## Objectives
-Enhance the our minimal Archlinux installation with a wifi, a user account and some system utilities all from the CLI
+Enhance the our minimal Archlinux installation with wifi, a user account and some system utilities, all from the CLI
 - Set up wifi
 - Create a user account
 - Run your first update to Archlinux
 
 ## Post Installation Network Set up 
-Set ethernet card to up. List device labels (e.g enp0s25) and check status, set to up if required
+List device labels (e.g ethernet - enp0s25) check status and set to up if required
 ```
 ip link
 ip link set enp0s25 up
@@ -46,7 +46,7 @@ List your pci devices, look for a network controller and identify your card.
 lspci
 ```
 
-Then search the arch wiki for your card. These instructiosn For Broadcom drivers for laptop wifi card install b43-fwcutter and Install Broadcom firmware.
+Then search the arch wiki for your card. These instructions For Broadcom drivers for my laptop wifi card install b43-fwcutter and Install Broadcom firmware.
 ```
 pacman -S b43-fwcutter wget
 export FIRMWARE_INSTALL_DIR=“/lib/firmware"
@@ -114,14 +114,19 @@ Sudo is installed by default. Add user to sudoers file (needed when installing A
 ```
 export EDITOR=/usr/bin/vim 
 visudo /etc/sudoers 
-:set number
 ```
 Add the following line under User privilege specification.
 ```
 yourusername ALL=(ALL:ALL) ALL
 ```
 
-Now logout of root, login as yourusername and set initial config for vim.
+Now logout of root.
+```
+exit
+```
+
+## Configure VIM
+Login as yourusername and set initial config for vim.
 ```
 vim ~/.vimrc
 "Turn on line numbering:
@@ -132,14 +137,15 @@ set tabstop=4
 set paste
 ```
 
-And create sym-link to root config’s from user configs for same config when using `doas`.
+Create a sym-link to root config’s from user configs for same vim configs to apply  when using `doas`.
 ```
 doas ln -s /home/yourusername/.vimrc /root/.vimrc
 ```
 
 ## System Management
-It is recommended to perform full system upgrades regularly via `pacman`. Before upgrading, users are expected to visit the Arch Linux home page to check the latest news. When updates require out-of-the-ordinary user intervention an appropriate news post will be made. Visit this link for more information.
-[https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system](https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system)
+It is recommended to perform full system upgrades regularly via `pacman`. Before upgrading, users are expected to visit the Arch Linux home page to check the latest news. When updates require out-of-the-ordinary user intervention an appropriate news post will be made.
+
+Visit this link for more information: [https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system](https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system)
 
 Synchronise the package databases and upgrade system.
 ```
@@ -147,7 +153,7 @@ doas pacman -Syu
 ```
 
 ## Utilities Required
-Install lshw, used for identifying hardware and polkit to allow systemctl calls without root privilege.
+Install lshw, used for identifying hardware, and polkit to allow systemctl calls without root privilege.
 ```
 doas pacman -S lshw polkit
 ```
@@ -157,7 +163,7 @@ Enable multilib for 32 bit application support
 doas vim /etc/pacman.conf
 ```
 
-Uncomment
+Uncomment the following lines of code.
 ```
 [multilib]
 Include = /etc/pacman.d/mirrorlist
