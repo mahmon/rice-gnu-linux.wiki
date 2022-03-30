@@ -2,7 +2,7 @@ _Make sure you are continuing from previous section; booted into a live Archlinu
 
 ## Objectives
 Install a very minimal Archlinux on the first partition whilst continuing to only work in the CLI
-- Install Archlinux on hard drive
+- Install base Archlinux on hard drive
 - Reboot and login as root to fresh installation of Archlinux
 
 ## Mount the file systems
@@ -175,5 +175,5 @@ enter password set earlier
 ```
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/02-partition-and-format) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/04-tbc) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/02-partition-and-format) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/04-initial-archlinux-setup) >
 
