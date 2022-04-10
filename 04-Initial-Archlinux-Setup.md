@@ -10,6 +10,8 @@ Enhance the our minimal Archlinux installation with wifi, a user account and som
 - Logged in as root 
 - Connected to the internet via ethernet
 
+----
+
 ## Post Installation Network Set up 
 List device labels (e.g ethernet - enp0s25) check status and set to up if required
 ```
@@ -189,5 +191,5 @@ systemctl poweroff
 ```
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/03-install-base-archlinux) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/05-install-ubuntu) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/03-Install-Base-Archlinux) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/05-Install-Ubuntu) >
 

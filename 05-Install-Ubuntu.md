@@ -8,10 +8,11 @@ Install a beginner friendly distribution to get up and running in GNU/Linux as q
 ## Prerequisites
 - Make sure you have complete all previous sections  
 
+----
 
 ## Install Ubuntu
 TBC...
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/04-initial-arch-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/06-tbc) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/04-Initial-Archlinux-Setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/06-tbc) >
 

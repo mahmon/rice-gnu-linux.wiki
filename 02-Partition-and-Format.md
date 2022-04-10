@@ -10,6 +10,8 @@ Partition the hard drive to run multiple operating systems and format the partit
 - Booted into a live Archlinux environment
 - Connected to the internet 
 
+---- 
+
 ## Update the system clock
 Ensure the system clock is accurate:
 ```

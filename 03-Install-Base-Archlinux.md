@@ -9,6 +9,8 @@ Install a very minimal Archlinux on the first partition whilst continuing to onl
 - Connected to the internet
 - Hard disk correctly partitioned and formatted 
 
+---- 
+
 ## Mount the file systems
 Mount ROOT partition
 ```
@@ -179,5 +181,5 @@ enter password set earlier
 ```
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/02-partition-and-format) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/04-initial-archlinux-setup) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/02-Partition-and-Format) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/04-Initial-Archlinux-Setup) >
 
