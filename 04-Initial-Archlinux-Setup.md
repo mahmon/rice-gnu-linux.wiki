@@ -189,5 +189,5 @@ systemctl poweroff
 ```
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/03-install-base-archlinux) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/05-tbc) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/03-install-base-archlinux) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/05-install-ubuntu) >
 
