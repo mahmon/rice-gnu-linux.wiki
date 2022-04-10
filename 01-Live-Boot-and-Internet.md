@@ -3,6 +3,9 @@ By booting into Archlinux from a usb drive we can gain experience of the command
 - Boot to a live Archlinux environment
 - Connect to the internet via the command line
 
+## Prerequisites
+- Ethernet cable
+
 ## Archlinux installation image
 Use the link below to download an Archlinux installation image:
 

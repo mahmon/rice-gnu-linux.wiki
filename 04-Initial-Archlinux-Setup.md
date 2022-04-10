@@ -1,10 +1,14 @@
-_Make sure you are continuing from previous section; booted Archlinux from your hard drive, logged in as root and connected to the internet via ethernet._
-
 ## Objectives
 Enhance the our minimal Archlinux installation with wifi, a user account and some system utilities, all from the CLI
 - Set up wifi
 - Create a user account
 - Run your first update to Archlinux
+
+## Prerequisites
+- Make sure you are continuing from previous section: 
+- Booted into Archlinux from your hard drive 
+- Logged in as root 
+- Connected to the internet via ethernet
 
 ## Post Installation Network Set up 
 List device labels (e.g ethernet - enp0s25) check status and set to up if required

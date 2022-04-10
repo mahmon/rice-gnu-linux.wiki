@@ -1,9 +1,13 @@
-_Make sure you are continuing from previous section; booted into a live Archlinux environment, connected to the internet and with your hard disk correctly partitioned and formatted._
-
 ## Objectives
 Install a very minimal Archlinux on the first partition whilst continuing to only work in the CLI
 - Install base Archlinux on hard drive
 - Reboot and login as root to fresh installation of Archlinux
+
+## Prerequisites
+- Make sure you are continuing from previous section: 
+- Booted into a live Archlinux environment
+- Connected to the internet
+- Hard disk correctly partitioned and formatted 
 
 ## Mount the file systems
 Mount ROOT partition

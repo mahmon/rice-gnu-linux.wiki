@@ -1,11 +1,14 @@
-_Make sure you are continuing from previous section; booted into a live Archlinux environment and connected to the internet._
-
 ## Objectives
 Partition the hard drive to run multiple operating systems and format the partitions. By formatting and partitioning from the command line we can gain more experience working in the CLI (command line interface)
 - Partition disk using fdisk CLI utility
 - Format partitions to relevant file systems
 - Label the partitions
 - Lay the foundation for a multi-boot system
+
+## Prerequisites
+- Make sure you are continuing from previous section:
+- Booted into a live Archlinux environment
+- Connected to the internet 
 
 ## Update the system clock
 Ensure the system clock is accurate:
@@ -119,7 +122,7 @@ Return
 ```
 Last sector set to use remaining space. Remove any existing signature
 ```
-+30G
++32G
 ```
 Partition type
 ```
@@ -134,13 +137,13 @@ Linux filesystem
 20
 ```
 
-_Repeat the ROOT section to create a second +30G partition and 3 further +1000M partitions, making sure to set each one as linux filesystem._
+_Repeat the ROOT section to create a second +32G partition and 3 further +100M partitions, making sure to set each one as linux filesystem._
 
 _Make one more ROOT partition that uses all the remaining space (press return for last sector to select all remaining space)._
 
-_This gives two 30G partitions for the dual boot set up, one to be used for installing Archlinux, the other to be used for installing Ubuntu._
+_This gives two 32G partitions for the dual boot set up, one to be used for installing Archlinux, the other to be used for installing Ubuntu._
 
-_The three small +1000M partitions can each be enlarged later to add other operating systems if required._
+_The three small +100M partitions can each be enlarged later to add other operating systems if required._
 
 _The large final partition will be shared amongst all the distros for user content, so we only need one Documents folder for example._
 
@@ -159,11 +162,11 @@ Check new partition table matches the table below
 |:---   |  ---:|:--- |
 |dev/sda1 | 1000M | EFI System |
 |dev/sda2 | 8G | Linux swap |
-|dev/sda3 | 30G | Linux filesystem |
-|dev/sda4 | 30G | Linux filesystem |
-|dev/sda5 | 1000M | Linux filesystem |
-|dev/sda6 | 1000M | Linux filesystem |
-|dev/sda7 | 1000M | Linux filesystem |
+|dev/sda3 | 32G | Linux filesystem |
+|dev/sda4 | 32G | Linux filesystem |
+|dev/sda5 | 100M | Linux filesystem |
+|dev/sda6 | 100M | Linux filesystem |
+|dev/sda7 | 100M | Linux filesystem |
 |dev/sda8 | All remaining space | Linux filesystem |
 
 ## Format the partitions
