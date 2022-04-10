@@ -6,6 +6,8 @@ By booting into Archlinux from a usb drive we can gain experience of the command
 ## Prerequisites
 - Ethernet cable
 
+----
+
 ## Archlinux installation image
 Use the link below to download an Archlinux installation image:
 
