@@ -5,14 +5,14 @@ Enhance the our minimal Archlinux installation with wifi, a user account and som
 - Run your first update to Archlinux
 
 ## Prerequisites
-- Make sure you are continuing from previous section: 
-- Booted into Archlinux from your hard drive 
-- Logged in as root 
+- Make sure you are continuing from previous section:
+- Booted into Archlinux from your hard drive
+- Logged in as root
 - Connected to the internet via ethernet
 
 ----
 
-## Post Installation Network Set up 
+## Post Installation Network Set up
 List device labels (e.g ethernet - enp0s25) check status and set to up if required
 ```
 ip link
@@ -27,17 +27,17 @@ systemctl start NetworkManager
 systemctl status NetworkManager
 ```
 
-Shutdown, restart, login as root and check wired connection
+Reboot system and login as root again
 ```
 systemctl reboot
 ```
 
-List devices and their connection status
+List devices and their connection, this should show ethernet as green
 ```
 nmcli device
 ```
 
-Check for inet ip4 address on ethernet then ping
+Check for inet ip4 address on ethernet then ping as final test
 ```
 ip addr
 ping 8.8.8.8
@@ -47,7 +47,7 @@ ping bbc.com
 
 Add drivers for wifi card. This is optional, I had to do this for my laptop but didn't need to for my desktop. If the `nmcli device` command listed a wifi device such as wlan0 then you are all set for wifi drivers, skip down to the line 'shutdown and restart'.
 
-List your pci devices, look for a network controller and identify your card. 
+List your pci devices, look for a network controller and identify your card.
 ```
 lspci
 ```
@@ -55,14 +55,15 @@ lspci
 Then search the arch wiki for your card. These instructions For Broadcom drivers for my laptop wifi card install b43-fwcutter and Install Broadcom firmware.
 ```
 pacman -S b43-fwcutter wget
-export FIRMWARE_INSTALL_DIR=“/lib/firmware"
+export FIRMWARE_INSTALL_DIR="/lib/firmware"
 wget http://www.lwfinger.com/b43-firmware/broadcom-wl-6.30.163.46.tar.bz2
 tar xjf broadcom-wl-6.30.163.46.tar.bz2
-sudo b43-fwcutter -w "$FIRMWARE_INSTALL_DIR" broadcom-wl-6.30.163.46.wl_apsta.o
+b43-fwcutter -w "$FIRMWARE_INSTALL_DIR" broadcom-wl-6.30.163.46.wl_apsta.o
 ```
 
 Shutdown and restart. List devices and their connection status (up / down), If required set wifi to up and turn radio wifi on.
 ```
+systemctl reboot
 ip link
 nmcli device
 nmcli radio wifi on
@@ -113,13 +114,13 @@ Update permissions.
 ```
 chown -c root:root /etc/doas.conf
 chmod -c 0400 /etc/doas.conf
-doas -C /etc/doas.conf && echo “config OK” || “config error”
+doas -C /etc/doas.conf && echo "config OK" || "config error"
 ```
 
 Sudo is installed by default. Add user to sudoers file (needed when installing AUR packages).
 ```
-export EDITOR=/usr/bin/vim 
-visudo /etc/sudoers 
+export EDITOR=/usr/bin/vim
+visudo /etc/sudoers
 ```
 Add the following line under User privilege specification.
 ```
@@ -153,13 +154,13 @@ It is recommended to perform full system upgrades regularly via `pacman`. Before
 
 Visit this link for more information: [https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system](https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system)
 
-Synchronise the package databases and upgrade system.
+Synchronise the package databases and upgrade system
 ```
 doas pacman -Syu
 ```
 
 ## Utilities Required
-Install lshw, used for identifying hardware, and polkit to allow systemctl calls without root privilege.
+Install lshw, used for identifying hardware, and polkit to allow systemctl calls without root privilege
 ```
 doas pacman -S lshw polkit
 ```
@@ -169,16 +170,21 @@ Enable multilib for 32 bit application support
 doas vim /etc/pacman.conf
 ```
 
-Uncomment the following lines of code.
+Uncomment the following lines of code
 ```
 [multilib]
 Include = /etc/pacman.d/mirrorlist
 ```
 
-## Removing unused packages (orphans)
-Recursively remove orphans and their configuration files.
+Synchronise and update again
 ```
-pacman -Qtdq | pacman -Rns -
+doas pacman -Syu
+```
+
+## Removing unused packages (orphans)
+Recursively remove orphans and their configuration files
+```
+doas pacman -Qtdq | doas pacman -Rns -
 ```
 
 If no orphans were found, the output is `error: argument '-' specified with empty stdin` This is expected as no arguments were passed to pacman -Rns
@@ -186,10 +192,9 @@ If no orphans were found, the output is `error: argument '-' specified with empt
 ## Reboots and Shutdowns
 You can now shutdown or reboot from the user account using sytemd calls.
 ```
-systemctl reboot 
+systemctl reboot
 systemctl poweroff
 ```
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/03-Install-Base-Archlinux) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/05-Install-Ubuntu) >
-
