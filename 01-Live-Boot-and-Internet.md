@@ -33,13 +33,13 @@ Check that UEFI boot mode was successful by entering the command below. If the c
 ls /sys/firmware/efi/efivars
 ```
 
-Note: The command `ls` will list the contents of the current working directory (the directory you are currently in). If `ls` is followed by a pathname then it will list the contents of the directory located at that location. You can clear the terminal screen with the `clear` command.
+NOTE: The command `ls` will list the contents of the current working directory (the directory you are currently in). If `ls` is followed by a pathname then it will list the contents of the directory located at that location. You can clear the terminal screen with the `clear` command.
 ```
 clear
 ```
 
-## Connect to the internet, via ethernet
-Follow this method if you have an ethernet cable which can reach your router, or see the [Wi-Fi Alternative](#Wi-Fi-Alternative) method below. Connect an ethernet cable to your PC and router. Check network card is listed and up
+## Connect to the internet via ethernet
+Follow this method if you have an ethernet cable which can reach your router, or see the [Wi-Fi alternative](#Wi-Fi-alternative) method below. Connect an ethernet cable to your PC and router. Check network card is listed and up
 ```
 ip link
 ```
@@ -48,7 +48,7 @@ Check the output immediately after the device id, for example `<NO-CARRIER,BROAD
 ```
 ip link set <device> up
 ```
- 
+
 Check your device has an ip address (look for INET value, e.g 192.168.1.124)
 ```
 ip addr
@@ -61,22 +61,22 @@ ping google.com
 
 Exit ping utility with CTRL + C
 
-## Wi-Fi Alternative
+## Wi-Fi alternative
 Use the iwd command line program to connect to wifi. Launch with command `iwctl`
 ```
 iwctl
 ```
 
-This will put you into iwd command mode, get the name of your Wi-Fi card first (for example wlan0)
+This will put you into iwd command mode, get the name of your Wi-Fi card first (for example wlan0).  
 ```
 device list
 ```
 
-Once you have the card ID the following commands can be used to scan for your Wi-Fi network and then connect to it
+NOTE: If no card ID is shown then the drivers for you card may not be included with the installation media and you will need to use the [ethernet](#Connect-to-the-internet-via-ethernet) the ethernet method above. Once you have the card ID the following commands can be used to scan for your Wi-Fi network and then connect to it
 ```
 station <device> scan
 station <device> get-networks
-station <device> connect <network ssid> 
+station <device> connect <network ssid>
 ```
 
 You will be prompted to enter the passphrase for your network. Once you have successfully entered it, exit iwd and check your device has an ip address (look for an INET value, e.g 192.168.1.124)
@@ -94,4 +94,3 @@ Exit ping utility with CTRL + C
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/00-Introduction) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/02-Partition-and-Format) >
-
