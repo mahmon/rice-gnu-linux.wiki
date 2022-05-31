@@ -4,12 +4,12 @@ Install a very minimal Archlinux on the first partition whilst continuing to onl
 - Reboot and login as root to fresh installation of Archlinux
 
 ## Prerequisites
-- Make sure you are continuing from previous section: 
+- Make sure you are continuing from previous section:
 - Booted into a live Archlinux environment
 - Connected to the internet
-- Hard disk correctly partitioned and formatted 
+- Hard disk correctly partitioned and formatted
 
----- 
+----
 
 ## Mount the file systems
 Mount ROOT partition
@@ -131,36 +131,21 @@ Set the root password
 passwd
 ```
 
-## Install rEFInd
-Install the refind boot manager
+## Install GRUB bootloader
+Install the grub and efibootmgr packages
 ```
-pacman -S refind
-```
-
-Run the included script to set up refind as default boot manager
-```
-refind-install
+pacman -S grub efibootmgr
 ```
 
-This creates a file `/boot/refind_linux.conf`. As you are running in chroot it will contain the kernel options for the live usb not the root partition, this needs changing.
-
-First check that the `/boot` folder contains files `initramfs-linux.img` and `vmlinuz-linux`. If they are missing reinstall the kernel
+Run this command to install grub
 ```
-pacman -S linux
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
 ```
 
-Then use lsblk to get the partition id for the root partition, this is where GNU/Linux is installed
+Use the `grub-mkconfig` tool to generate the grub config file at `/boot/grub/grub.cfg`
 ```
-lsblk -o name,PARTUUID
+grub-mkconfig -o /boot/grub/grub.cfg
 ```
-
-Edit `refind_linux.conf` with correct parameters (replace the Xs with your PARTUUID).
-```
-vim /boot/refind_linux.conf 
-"Boot using default options"	"root=PARTUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX rw initrd=initramfs-linux.img"
-```
-
-The system should now launch refind on the next boot. You may need to make some changes to your BIOS settings to get this to work.
 
 ## Reboot
 Exit the chroot environment
@@ -173,7 +158,7 @@ shutdown now
 ```
 Remove the live USB, then reboot, remember you may need to adjust boot options in your BIOS settings
 
-## Login 
+## Login
 Login as root
 ```
 root
@@ -182,4 +167,3 @@ enter password set earlier
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/02-Partition-and-Format) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/04-Initial-Archlinux-Setup) >
-

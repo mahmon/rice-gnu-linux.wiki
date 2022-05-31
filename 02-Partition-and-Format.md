@@ -8,9 +8,9 @@ Partition the hard drive to run multiple operating systems and format the partit
 ## Prerequisites
 - Make sure you are continuing from previous section:
 - Booted into a live Archlinux environment
-- Connected to the internet 
+- Connected to the internet
 
----- 
+----
 
 ## Update the system clock
 Ensure the system clock is accurate:
@@ -193,7 +193,7 @@ mkfs.ext4 -L UserData /dev/sda8
 ```
 
 ## Label the partitions
-Use gdisk to set values for ‘partlabel’ on all partitions
+Use gdisk to set values for ‘partlabel’ on all partitions to match the naming scheme above
 ```
 gdisk /dev/sda
 ```
@@ -209,7 +209,7 @@ w
 
 Check output with lsblk and fdisk
 ```
-lsblk -o name,label,partlabel 
+lsblk -o name,label,partlabel
 fdisk -l /dev/sda -o device,name,size,type
 ```
 
@@ -217,4 +217,3 @@ _If you need to update these later you may need to use e2label, fatlabel or gdis
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/03-Install-Base-Archlinux) >
-

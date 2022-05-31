@@ -72,7 +72,7 @@ This will put you into iwd command mode, get the name of your Wi-Fi card first (
 device list
 ```
 
-NOTE: If no card ID is shown then the drivers for you card may not be included with the installation media and you will need to use the [ethernet](#Connect-to-the-internet-via-ethernet) the ethernet method above. Once you have the card ID the following commands can be used to scan for your Wi-Fi network and then connect to it
+NOTE: If no card ID is shown then the drivers for you card may not be included with the installation media and you will need to use the [Connect to the internet via ethernet](#Connect-to-the-internet-via-ethernet) method above. Once you have the card ID the following commands can be used to scan for your Wi-Fi network and then connect to it
 ```
 station <device> scan
 station <device> get-networks
