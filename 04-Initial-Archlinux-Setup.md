@@ -45,14 +45,12 @@ ctrl+c to exit ping
 ping bbc.com
 ```
 
-Add drivers for wifi card. This is optional, I had to do this for my laptop but didn't need to for my desktop. If the `nmcli device` command listed a wifi device such as wlan0 then you are all set for wifi drivers, skip down to the line 'shutdown and restart'.
-
-List your pci devices, look for a network controller and identify your card.
+Add drivers for wifi card. This is optional, I had to do this for my laptop but didn't need to for my desktop. If the `nmcli device` command listed a wifi device such as wlan0 then you are all set for wifi drivers, skip down to the line 'Shutdown and restart'. List your pci devices, look for a network controller and identify your card.
 ```
 lspci
 ```
 
-Then search the arch wiki for your card. These instructions For Broadcom drivers for my laptop wifi card install b43-fwcutter and Install Broadcom firmware.
+Then search the arch wiki for your card. These instructions For Broadcom drivers for my laptop wifi card install b43-fwcutter and Install Broadcom firmware
 ```
 pacman -S b43-fwcutter wget
 export FIRMWARE_INSTALL_DIR="/lib/firmware"
@@ -61,7 +59,7 @@ tar xjf broadcom-wl-6.30.163.46.tar.bz2
 b43-fwcutter -w "$FIRMWARE_INSTALL_DIR" broadcom-wl-6.30.163.46.wl_apsta.o
 ```
 
-Shutdown and restart. List devices and their connection status (up / down), If required set wifi to up and turn radio wifi on.
+Shutdown and restart. List devices and their connection status (up / down), if required set wifi to up and turn radio wifi on
 ```
 systemctl reboot
 ip link
@@ -86,7 +84,7 @@ nmcli device
 ping 8.8.8.8
 ping bbc.com
 ```
-If bbc ping fails try another site, if that fails restart and ping again
+If bbc.com ping fails try another site, if that fails restart and try ping again
 
 ## Add an admin user account and update
 Add the user account with default settings, then set a password
@@ -95,29 +93,29 @@ useradd -m yourusername
 passwd yourusername
 ```
 
-Allow user to run admin tasks using `doas`. Add user to the group `wheel` then check membership.
+Allow user to run admin tasks using `doas`. Add user to the group `wheel` then check membership
 ```
 gpasswd -a yourusername wheel
 groups yourusername
 ```
 
-Install and configure opendoas to allow members of wheel to issue commands as root
+Install and configure opendoas package to allow members of wheel to issue commands as root
 ```
 pacman -S opendoas
 vim /etc/doas.conf
 permit persist :wheel
 
 ```
-Note that /etc/doas.conf must end with a newline.
+Note that `/etc/doas.conf` must end with a newline
 
-Update permissions.
+Update permissions
 ```
 chown -c root:root /etc/doas.conf
 chmod -c 0400 /etc/doas.conf
 doas -C /etc/doas.conf && echo "config OK" || "config error"
 ```
 
-Sudo is installed by default. Add user to sudoers file (needed when installing AUR packages).
+Sudo is installed by default. Add user to sudoers file (needed when installing AUR packages)
 ```
 export EDITOR=/usr/bin/vim
 visudo /etc/sudoers
@@ -127,13 +125,13 @@ Add the following line under User privilege specification.
 yourusername ALL=(ALL:ALL) ALL
 ```
 
-Now logout of root.
+Now logout of root
 ```
 exit
 ```
 
 ## Configure VIM
-Login as yourusername and set initial config for vim.
+Login as `yourusername` and set initial config for vim
 ```
 vim ~/.vimrc
 "Turn on line numbering:
@@ -144,13 +142,13 @@ set tabstop=4
 set paste
 ```
 
-Create a sym-link to root config’s from user configs for same vim configs to apply  when using `doas`.
+Create a sym-link for same vim configs to apply when using `doas` as root
 ```
 doas ln -s /home/yourusername/.vimrc /root/.vimrc
 ```
 
 ## System Management
-It is recommended to perform full system upgrades regularly via `pacman`. Before upgrading, users are expected to visit the Arch Linux home page to check the latest news. When updates require out-of-the-ordinary user intervention an appropriate news post will be made.
+It is recommended to perform full system upgrades regularly via `pacman`. Before upgrading, users are expected to visit the Arch Linux home page to check the latest news. When updates require out-of-the-ordinary user intervention an appropriate news post will be made
 
 Visit this link for more information: [https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system](https://wiki.archlinux.org/title/System_maintenance#Upgrading_the_system)
 
@@ -190,7 +188,7 @@ doas pacman -Qtdq | doas pacman -Rns -
 If no orphans were found, the output is `error: argument '-' specified with empty stdin` This is expected as no arguments were passed to pacman -Rns
 
 ## Reboots and Shutdowns
-You can now shutdown or reboot from the user account using sytemd calls.
+You can now shutdown or reboot from the user account using sytemd calls
 ```
 systemctl reboot
 systemctl poweroff

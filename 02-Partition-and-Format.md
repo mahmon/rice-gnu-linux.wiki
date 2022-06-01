@@ -139,15 +139,15 @@ Linux filesystem
 20
 ```
 
-_Repeat the ROOT section to create a second +32G partition and 3 further +100M partitions, making sure to set each one as linux filesystem._
+_Repeat the ROOT section to create a second +32G partition and 3 further +100M partitions, making sure to set each one as linux filesystem_
 
-_Make one more ROOT partition that uses all the remaining space (press return for last sector to select all remaining space)._
+_Make one more ROOT partition that uses all the remaining space (press return for last sector to select all remaining space)_
 
-_This gives two 32G partitions for the dual boot set up, one to be used for installing Archlinux, the other to be used for installing Ubuntu._
+_This gives two 32G partitions for the dual boot set up, one to be used for installing Archlinux, the other to be used for installing Ubuntu_
 
-_The three small +100M partitions can each be enlarged later to add other operating systems if required._
+_The three small +100M partitions can each be enlarged later to add other operating systems if required_
 
-_The large final partition will be shared amongst all the distros for user content, so we only need one Documents folder for example._
+_The large final partition will be shared amongst all the distros for user content, so we only need one Documents folder for example_
 
 Now Write changes to disk and exit command mode with new partition table
 ```

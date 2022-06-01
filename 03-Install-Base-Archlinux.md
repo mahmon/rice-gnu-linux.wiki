@@ -45,7 +45,7 @@ Generate an fstab file (use -U to define by UUID)
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
 
-Check the resulting file and edit it in case of errors.
+Check the resulting file and edit it in case of errors
 ```
 cat /mnt/etc/fstab
 ```
@@ -67,7 +67,7 @@ hwclock --systohc
 ```
 
 Edit /etc/locale.gen and uncomment en_US.UTF-8 UTF-8 and other needed locales
-Note that you need the US locale for steam to run.
+Note that you need the US locale for steam to run
 ```
 vim /etc/locale.gen
 i - insert mode
@@ -97,15 +97,13 @@ The default terminal font (CP437) can be changed. To list fonts on the systems
 ls /usr/share/kbd/consolefonts
 ```
 
-An image of most available fonts can be seen here: [https://alexandre.deverteuil.net/docs/archlinux-consolefonts/](https://alexandre.deverteuil.net/docs/archlinux-consolefonts/)
-
-To change the font for the current session and preview all characters
+An image of most available fonts can be seen here: [https://alexandre.deverteuil.net/docs/archlinux-consolefonts/](https://alexandre.deverteuil.net/docs/archlinux-consolefonts/). To change the font for the current session and preview all characters
 ```
 setfont Lat2-Terminus16.psfu.gz
 showconsolefont
 ```
 
-To persist your font choice, edit vconsole.conf
+To persist your font choice, edit `vconsole.conf`
 ```
 vim /etc/vconsole.conf
 FONT=Lat2-Terminus16
@@ -139,7 +137,7 @@ pacman -S grub efibootmgr
 
 Run this command to install grub
 ```
-grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=archlinux
 ```
 
 Use the `grub-mkconfig` tool to generate the grub config file at `/boot/grub/grub.cfg`
