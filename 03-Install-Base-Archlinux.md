@@ -160,7 +160,7 @@ Power off the machine
 ```
 poweroff
 ```
-Remove the live USB, then reboot, you may need to play with your BIOS to get rEFInd to load. On my laptop for example I needed to enter a custom boot entry in the BIOS
+Remove the live USB, then reboot and you will be presented with the rEFInd boot screen. You may need to play with your BIOS to get rEFInd to load. On my laptop for example I needed to enter a custom boot entry in the BIOS
 ```
 EFI\refind\refind_x64.efi
 ```

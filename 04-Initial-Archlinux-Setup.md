@@ -29,7 +29,7 @@ systemctl status NetworkManager
 
 Reboot system and login as root again
 ```
-systemctl reboot
+reboot
 ```
 
 List devices and their connection, this should show ethernet as green
@@ -50,7 +50,7 @@ Add drivers for wifi card. This is optional, I had to do this for my laptop but 
 lspci
 ```
 
-Then search the arch wiki for your card. These instructions For Broadcom drivers for my laptop wifi card install b43-fwcutter and Install Broadcom firmware
+Then search the arch wiki for your card driver and instructions. These instructions For Broadcom drivers for my laptop wifi card install b43-fwcutter and Install Broadcom firmware
 ```
 pacman -S b43-fwcutter wget
 export FIRMWARE_INSTALL_DIR="/lib/firmware"
@@ -61,7 +61,7 @@ b43-fwcutter -w "$FIRMWARE_INSTALL_DIR" broadcom-wl-6.30.163.46.wl_apsta.o
 
 Shutdown and restart. List devices and their connection status (up / down), if required set wifi to up and turn radio wifi on
 ```
-systemctl reboot
+reboot
 ip link
 nmcli device
 nmcli radio wifi on
@@ -87,7 +87,7 @@ ping bbc.com
 If bbc.com ping fails try another site, if that fails restart and try ping again
 
 ## Add an admin user account and update
-Add the user account with default settings, then set a password
+Add your user account with default settings, then set a password
 ```
 useradd -m yourusername
 passwd yourusername
@@ -99,7 +99,7 @@ gpasswd -a yourusername wheel
 groups yourusername
 ```
 
-Install and configure opendoas package to allow members of wheel to issue commands as root
+Install and configure opendoas package to allow members of wheel group to issue commands as root
 ```
 pacman -S opendoas
 vim /etc/doas.conf
@@ -138,7 +138,7 @@ vim ~/.vimrc
 set number
 "Reduce tabbed spaces from 8 to 4
 set tabstop=4
-"Allow paste from clipboard with CTRL SHIFT V
+"Allow paste from clipboard with CTRL+SHIFT+V
 set paste
 ```
 
@@ -185,13 +185,13 @@ Recursively remove orphans and their configuration files
 doas pacman -Qtdq | doas pacman -Rns -
 ```
 
-If no orphans were found, the output is `error: argument '-' specified with empty stdin` This is expected as no arguments were passed to pacman -Rns
+If no orphans were found, the output is `error: argument '-' specified with empty stdin` This is expected as no arguments were passed to pacman -Rns because there were no orphans at this time
 
 ## Reboots and Shutdowns
 You can now shutdown or reboot from the user account using sytemd calls
 ```
-systemctl reboot
-systemctl poweroff
+reboot
+poweroff
 ```
 
 ----
