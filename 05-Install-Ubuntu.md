@@ -73,9 +73,23 @@ efibootmgr --delete-bootnum --bootnum 1
 Restart and you should now be able to easily choose to boot to Archlinux or Ubuntu from the grub menu, reboot to both again just to check you can login and access the internet via WiFi, use `ping` to test as before.
 
 ## Install rEFInd boot manager
-Todo
+Boot into Ubuntu, open a terminal and install the rEFInd package, a terminal prompt screen will appears asking you to confirm installation to the ESP partition, select yes
+```
+sudo apt install refind
+```
 
-## Configure for multi-booting into either distribution
+After installation list the `efibootmgr` boot options and you should now see rEFInd Boot Manager listed as the first option
+```
+efibootmgr
+```
+
+Reboot and you should now find rEFInd has replaced grub as the default boot loader. Again you may need to mess around in the BIOS with the boot order, especially if you added a custom boot entry.
+
+
+
+
+
+## Configure rEFInd for multi-booting into either distribution
 Todo
 
 ## Style rEFInd to look good

@@ -34,9 +34,9 @@ Install the base package, Linux kernel and firmware for common hardware
 pacstrap /mnt base base-devel linux linux-firmware
 ```
 
-Install Network Manager and Vim
+Install Network Manager, Vim and other essentials
 ```
-pacstrap /mnt networkmanager vim
+pacstrap /mnt networkmanager vim man-db
 ```
 
 ## Configure the system
@@ -129,20 +129,26 @@ Set the root password
 passwd
 ```
 
-## Install GRUB bootloader
-Install the grub and efibootmgr packages
+## Install rEFInd boot manager
+Install the rEFInd and efibootmgr packages
 ```
-pacman -S grub efibootmgr
-```
-
-Run this command to install grub
-```
-grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=archlinux
+pacman -S refind
 ```
 
-Use the `grub-mkconfig` tool to generate the grub config file at `/boot/grub/grub.cfg`
+Run the install script to install refind to the ESP partition
 ```
-grub-mkconfig -o /boot/grub/grub.cfg
+refind-install
+```
+
+This will generate the file `/boot/refind_linux.conf`. As we are logged in chroot this will need updating with the correct values to avoid kernel panic on the next boot. Get the UUID of the partition on which we installed Archlinux
+```
+lsblk -o name,label,uuid
+```
+
+Now replace the contents of `/boot/refind_linux.conf` using the UUID of the Archlinux partition
+```
+vim /boot/refind_linux.conf
+"Boot using default options" "root=UUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX rw add_efi_memmap"
 ```
 
 ## Reboot
@@ -150,14 +156,17 @@ Exit the chroot environment
 ```
 exit
 ```
-Shutdown the machine
+Power off the machine
 ```
-shutdown now
+poweroff
 ```
-Remove the live USB, then reboot, remember you may need to adjust boot options in your BIOS settings
+Remove the live USB, then reboot, you may need to play with your BIOS to get rEFInd to load. On my laptop for example I needed to enter a custom boot entry in the BIOS
+```
+EFI\refind\refind_x64.efi
+```
 
 ## Login
-Login as root
+Login as root, you may get some firmware warnings such as WiFi cards, press enter to dismiss for now then proceed to login
 ```
 root
 enter password set earlier
