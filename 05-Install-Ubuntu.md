@@ -1,8 +1,8 @@
 ## Objectives
 Install a beginner friendly distribution to get up and running in GNU/Linux as quickly as possible
-- Install Ubuntu on separate partition to Archlinux
-- Test both distributions boot successfully
-- Install rEFInd boot manager and configure for multi-booting into either distribution
+- Install Ubuntu on separate partition to Archlinux, without default grub bootloader
+- Add Ubuntu to rEFInd boot manger
+- Test both distributions boot successfully from rEFInd
 - Style rEFInd to look good
 
 ## Prerequisites
@@ -25,21 +25,21 @@ The page linked below gives instructions on how to create a bootable Ubuntu USB 
 Insert the USB, boot your PC and make sure that the USB has boot priority. Connect your ethernet cable ready to download updates during installation
 
 ## Installation
-Once booted, select the install ubuntu option from the install screen:
-- Choose your keyboard, continue
-- Normal installation option, download updates and install third party software, continue
+Once booted, select the `Install Ubuntu` option from the install screen
+- Choose keyboard layout, continue
+- Normal installation, download updates and install third party software, continue
 - Choose something else option, continue
 
 On the next screen you are presented with all the partitions we set up earlier:
-- Double click `dev/sda4`
+- Double click `/dev/sda4`
 - Use all the space
 - Use as Ext4 journaling file system
 - Format the partition
 - Set mount point to `/`
 - Click ok
 
-In the device for boot loader installation section choose your ESP partition;
-- `/dev/sda1`
+On the Device for boot loader installation: section
+- select the ESP partition `/dev/sda1`
 
 Click install now, ignore the warning and continue
 - Select time location
@@ -47,53 +47,84 @@ Click install now, ignore the warning and continue
 - Don't use active directory
 - Click continue
 
-When finished select restart now, remove the USB and hit enter.
+When finished select restart now, remove the USB and hit enter
 
-## Boot and efibootmgr
-You may need to play with your BIOS or manually select boot entries to get to the grub loader screens. On my laptop for example I ned to hit `f9` to get to the boot menu and manually select the `ubuntu` or `archlinux` entry:
-- boot archlinux and check you can login in and all is fine, then `poweroff`
-- boot ubuntu and check you can login in and all is fine
-- set up WiFi in ubuntu via the taskbar menu, then `poweroff`
+## Dual Boot
+When your computer restarts you should see the rEFInd menu now has an Ubuntu option (again you may need to mess with you BIOS to boot to rEFInd), check that you can boot into Ubuntu without issues. Once Ubuntu launches:
+- Complete initial set up dialog
+- Remove ethernet cable
+- Click status bar top right and set up WiFi
+- If an update dialog appears run all updates, restart
 
-For now set the system to launch the `ubuntu` grub entry as this gives the option to boot to Archlinux or Ubuntu. Note: For my laptop I needed to enter a custom boot entry in the BIOS to avoid having to hit f9 every time
-```
-EFI\ubuntu\grubx64.efi
-```
-
-Depending on your set up you may have some old efi entries stored in NVRAM that are no longer relevant. List the entries in a terminal window; you can use the keyboard shortcut `CTRL+ALT+T` to launch a terminal window in Ubuntu
-```
-efibootmgr
-```
-
-If there are any entries that you want to remove use the following command, you do not need to include and 0 prefixes, for example entry 0001 would be removed as follows:
-```
-efibootmgr --delete-bootnum --bootnum 1
-```
-
-Restart and you should now be able to easily choose to boot to Archlinux or Ubuntu from the grub menu, reboot to both again just to check you can login and access the internet via WiFi, use `ping` to test as before.
-
-## Install rEFInd boot manager
-Boot into Ubuntu, open a terminal and install the rEFInd package, a terminal prompt screen will appears asking you to confirm installation to the ESP partition, select yes
-```
-sudo apt install refind
-```
-
-After installation list the `efibootmgr` boot options and you should now see rEFInd Boot Manager listed as the first option
-```
-efibootmgr
-```
-
-Reboot and you should now find rEFInd has replaced grub as the default boot loader. Again you may need to mess around in the BIOS with the boot order, especially if you added a custom boot entry.
-
-
-
-
-
-## Configure rEFInd for multi-booting into either distribution
-Todo
+Boot into Ubuntu again as a final check, and check you can login and connect to the WiFi. Reboot and this time do the same for Archlinux, check you can launch it from rEFInd, login and use ping to check your WiFi
 
 ## Style rEFInd to look good
-Todo
+The following sections will be carried out in Archlinux as that is where we initially installed rEFInd. First boot into Archlinux then add a rEFInd theme, this one is simple and easy to work with [https://github.com/bobafetthotmail/refind-theme-regular](https://github.com/bobafetthotmail/refind-theme-regular). I recommend using the [quick installation method](https://github.com/bobafetthotmail/refind-theme-regular#installation-quick):
+- refind insall location `/boot/efi/EFI/refind`
+- small icons
+- dark theme
+- `no` to preserving secondary config file
+- `yes` to delete download
+
+Reboot and you should see rEFInd looks a bit better!
+
+Use vim to adjust the file `/boot/efi/EFI/refind/refind.conf` to set the screen resolution, change the background image and clean up the interface a bit:
+```
+doas vim /boot/efi/EFI/refind/refind.conf
+```
+- line 76 `hideui hints` to remove text instructions from bottom of screen
+- line 113 `banner_scale fillscreen` to avoid cropping or borders
+- line 191 `resolution 1920 1080` to set the screen resolution to match your monitor
+- line 280 `showtools hidden_tags,exit,shutdown` to show minimal non boot tools
+
+Use vim to adjust the rEFInd theme file:
+```
+doas vim /boot/efi/EFI/refind/themes/refind-theme-regular/theme.conf
+```
+- comment out line 28
+- add new line below `banner refind_bg.png`
+
+If you do nothing else, on the next boot rEFInd will use the default banner. To avoid this find a suitable image and place it in the refind folder, this may be easier to do if you login to Ubuntu
+- find or make a png of the right size and aspect for your monitor
+- rename it to `refind_bg.png`
+- place it in the refind folder `/boot/efi/EFI/refind/`
+
+Alternatively use my image from this repo, installing it from the CLI in Archlinux. Download the image and move it to `/boot/efi/EFI/refind/` from your home folder. You will get a warning when using the `mv` command that it failed to preserive ownership, you can ignore this warning, the file has been moved but now marked as owned by root
+```
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/wallpapers/refind_bg.png
+doas mv refind_bg.png /boot/efi/EFI/refind
+```
+
+## Clean up rEFInd menu
+To make Archlinux and Ubuntu boot in a quiet clean way with minimal console log message we can add custom menu entries. Use vim to adjust the file `/boot/efi/EFI/refind/refind.conf`:
+```
+lsblk -o name,label,partlabel,uuid,partuuid
+doas vim /boot/efi/EFI/refind/refind.conf
+```
+
+Add the following code at the bottom of the file just before the last section that loads the theme, adding the PARTUUID of the Archlinux partition:
+```
+menuentry "Archlinux" {
+  icon    /EFI/refind/themes/refind-theme-regular/icons/128-48/os_arch.png
+  volume  "Archlinux"
+  loader  /boot/vmlinuz-linux
+  initrd  /boot/initramfs-linux.img
+  options "root=PARTUUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx rw quiet splash console=tty12"
+}
+```
+
+Reboot and test the new Archlinux icon loads Archlinux. Repeat the process and add the following second custom menu entry for Ubuntu:
+```
+menuentry "Ubuntu" {
+  icon    /EFI/refind/themes/refind-theme-regular/icons/128-48/os_ubuntu.png
+  volume  "Ubuntu"
+  loader  /boot/vmlinuz
+  initrd  /boot/initrd.img
+  options "root=PARTUUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx rw quiet splash"
+}
+```
+
+Reboot and test the new Ubuntu icon loads Ubuntu. Finally reboot to rEFInd menu and for each boot icon other than the two we have just added select the icon and press delete to hide it. You can use the manage hidden tags tool to unhide these icons if required
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/04-Initial-Archlinux-Setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/06-tbc) >

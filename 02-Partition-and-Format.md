@@ -209,7 +209,7 @@ w
 
 Check output with lsblk and fdisk
 ```
-lsblk -o name,label,partlabel
+lsblk -o name,label,partlabel,uuid,partuuid
 fdisk -l /dev/sda -o device,name,size,type
 ```
 

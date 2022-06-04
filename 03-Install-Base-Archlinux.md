@@ -17,10 +17,11 @@ Mount ROOT partition
 mount /dev/sda3 /mnt
 ```
 
-Mount BOOT partition
+Mount BOOT partition, not that this differs from the Archlinux wiki by adding the efi subdirectory, this will help with the dual boot process with Ubuntu later
 ```
 mkdir /mnt/boot
-mount /dev/sda1 /mnt/boot
+mkdir /mnt/boot/efi
+mount /dev/sda1 /mnt/boot/efi
 ```
 
 Mount SWAP partition
@@ -36,7 +37,7 @@ pacstrap /mnt base base-devel linux linux-firmware
 
 Install Network Manager, Vim and other essentials
 ```
-pacstrap /mnt networkmanager vim man-db
+pacstrap /mnt networkmanager vim man-db git wget
 ```
 
 ## Configure the system
@@ -130,7 +131,7 @@ passwd
 ```
 
 ## Install rEFInd boot manager
-Install the rEFInd and efibootmgr packages
+Install the rEFInd and efibootmgr packages. Do not shutdown your system until you complete this section or you will not be able to boot
 ```
 pacman -S refind
 ```
@@ -148,7 +149,7 @@ lsblk -o name,label,uuid
 Now replace the contents of `/boot/refind_linux.conf` using the UUID of the Archlinux partition
 ```
 vim /boot/refind_linux.conf
-"Boot using default options" "root=UUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX rw add_efi_memmap"
+"Boot using default options" "root=UUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX rw"
 ```
 
 ## Reboot
@@ -156,10 +157,12 @@ Exit the chroot environment
 ```
 exit
 ```
+
 Power off the machine
 ```
 poweroff
 ```
+
 Remove the live USB, then reboot and you will be presented with the rEFInd boot screen. You may need to play with your BIOS to get rEFInd to load. On my laptop for example I needed to enter a custom boot entry in the BIOS
 ```
 EFI\refind\refind_x64.efi

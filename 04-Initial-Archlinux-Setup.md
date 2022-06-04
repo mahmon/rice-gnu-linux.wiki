@@ -52,11 +52,12 @@ lspci
 
 Then search the arch wiki for your card driver and instructions. These instructions For Broadcom drivers for my laptop wifi card install b43-fwcutter and Install Broadcom firmware
 ```
-pacman -S b43-fwcutter wget
+pacman -S b43-fwcutter
 export FIRMWARE_INSTALL_DIR="/lib/firmware"
 wget http://www.lwfinger.com/b43-firmware/broadcom-wl-6.30.163.46.tar.bz2
 tar xjf broadcom-wl-6.30.163.46.tar.bz2
 b43-fwcutter -w "$FIRMWARE_INSTALL_DIR" broadcom-wl-6.30.163.46.wl_apsta.o
+rm broadcom-wl-6.30.163.46.*
 ```
 
 Shutdown and restart. List devices and their connection status (up / down), if required set wifi to up and turn radio wifi on
@@ -78,10 +79,9 @@ Connect with nmcli using your ISPs SSID and Password
 nmcli device wifi connect SSID password PASSWORD
 ```
 
-Check connection is green, then ping
+Check connection is green, remove ethernet cable then ping
 ```
 nmcli device
-ping 8.8.8.8
 ping bbc.com
 ```
 If bbc.com ping fails try another site, if that fails restart and try ping again
