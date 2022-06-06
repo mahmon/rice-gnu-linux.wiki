@@ -53,7 +53,7 @@ When finished select restart now, remove the USB and hit enter
 When your computer restarts you should see the rEFInd menu now has an Ubuntu option (again you may need to mess with you BIOS to boot to rEFInd), check that you can boot into Ubuntu without issues. Once Ubuntu launches:
 - Complete initial set up dialog
 - Remove ethernet cable
-- Click status bar top right and set up WiFi
+- Open system menu (top right corner) and set up WiFi
 - If an update dialog appears run all updates, restart
 
 Boot into Ubuntu again as a final check, and check you can login and connect to the WiFi. Reboot and this time do the same for Archlinux, check you can launch it from rEFInd, login and use ping to check your WiFi
@@ -127,4 +127,4 @@ menuentry "Ubuntu" {
 Reboot and test the new Ubuntu icon loads Ubuntu. Finally reboot to rEFInd menu and for each boot icon other than the two we have just added select the icon and press delete to hide it. You can use the manage hidden tags tool to unhide these icons if required
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/04-Initial-Archlinux-Setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/06-tbc) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/04-Initial-Archlinux-Setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) >

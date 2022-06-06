@@ -22,7 +22,7 @@ Check service status
 timedatectl status
 ```
 
-## Fresh partition
+## Fresh partition table
 Identify primary disk label for installation (e.g /dev/sda)
 ```
 fdisk -l
@@ -44,7 +44,9 @@ Check results
 fdisk -l
 ```
 
-## Create Paritions
+## Create partitions
+The following process is based on my set up which consists of a 120GB SSD for the operating systems and a seperate HDD for all user data storage. If you have a bigger SSD you can increase the suggested size for the GNU/Linux partitions (I would not recommend a multiboot if your SSD is smaller) and if you are only working with one HDD not two seperate drives then add one more partition that you will use for user data. It is important that there is a seperate partition for UserData so that we can swap between distros and still access all our files
+
 Create required partition table in fdisk, enter command mode
 ```
 fdisk /dev/sda
@@ -66,7 +68,7 @@ Return
 ```
 Last sector set to +1000 MiB. Remove any existing signature
 ```
-+1000M
++1G
 ```
 Partition type
 ```
@@ -122,9 +124,9 @@ First sector set to default
 ```
 Return
 ```
-Last sector set to use remaining space. Remove any existing signature
+Last sector set to +48G. Remove any existing signature
 ```
-+32G
++48G
 ```
 Partition type
 ```
@@ -139,15 +141,9 @@ Linux filesystem
 20
 ```
 
-_Repeat the ROOT section to create a second +32G partition and 3 further +100M partitions, making sure to set each one as linux filesystem_
-
 _Make one more ROOT partition that uses all the remaining space (press return for last sector to select all remaining space)_
 
-_This gives two 32G partitions for the dual boot set up, one to be used for installing Archlinux, the other to be used for installing Ubuntu_
-
-_The three small +100M partitions can each be enlarged later to add other operating systems if required_
-
-_The large final partition will be shared amongst all the distros for user content, so we only need one Documents folder for example_
+_This gives one 48G partition for Archlinux and one slightly larger for Ubuntu_
 
 Now Write changes to disk and exit command mode with new partition table
 ```
@@ -162,14 +158,10 @@ Check new partition table matches the table below
 
 |Device | Size | Type |
 |:---   |  ---:|:--- |
-|dev/sda1 | 1000M | EFI System |
+|dev/sda1 | 1G | EFI System |
 |dev/sda2 | 8G | Linux swap |
-|dev/sda3 | 32G | Linux filesystem |
-|dev/sda4 | 32G | Linux filesystem |
-|dev/sda5 | 100M | Linux filesystem |
-|dev/sda6 | 100M | Linux filesystem |
-|dev/sda7 | 100M | Linux filesystem |
-|dev/sda8 | All remaining space | Linux filesystem |
+|dev/sda3 | 48G | Linux filesystem |
+|dev/sda4 | All remaining space | Linux filesystem |
 
 ## Format the partitions
 Format EFI partition as FAT 32, naming it ESP (short for EFI System Partition)
@@ -182,14 +174,10 @@ Format swap partition as swap, naming it SWAP
 mkswap -L SWAP /dev/sda2
 ```
 
-Format all other partitions as Ext4, naming them accordingly
+Format the other partitions as Ext4, naming them accordingly
 ```
 mkfs.ext4 -L Archlinux /dev/sda3
 mkfs.ext4 -L Ubuntu /dev/sda4
-mkfs.ext4 -L Spare1 /dev/sda5
-mkfs.ext4 -L Spare2 /dev/sda6
-mkfs.ext4 -L Spare3 /dev/sda7
-mkfs.ext4 -L UserData /dev/sda8
 ```
 
 ## Label the partitions
@@ -214,6 +202,9 @@ fdisk -l /dev/sda -o device,name,size,type
 ```
 
 _If you need to update these later you may need to use e2label, fatlabel or gdisk_
+
+## UserData
+Repeat the above process for your HDD creating one partition that uses all the space and labelling it UserData
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/03-Install-Base-Archlinux) >
