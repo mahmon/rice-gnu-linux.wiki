@@ -4,7 +4,8 @@ By booting into Archlinux from a usb drive we can gain experience of the command
 - Connect to the internet via the command line
 
 ## Prerequisites
-- Ethernet cable
+- Make sure you are continuing from previous section:
+- Ethernet cable (maybe)
 
 ----
 

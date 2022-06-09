@@ -1,6 +1,6 @@
 ## Objectives
 Enhance the our minimal Archlinux installation with wifi, a user account and some system utilities, all from the CLI
-- Set up wifi
+- Set up WiFi
 - Create a user account
 - Run your first update to Archlinux
 
@@ -115,7 +115,7 @@ chmod -c 0400 /etc/doas.conf
 doas -C /etc/doas.conf && echo "config OK" || "config error"
 ```
 
-Sudo is installed by default. Add user to sudoers file (needed when installing AUR packages)
+Sudo is installed by default. Add user to `sudoers` file (needed when installing AUR packages)
 ```
 export EDITOR=/usr/bin/vim
 visudo /etc/sudoers

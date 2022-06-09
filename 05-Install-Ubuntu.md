@@ -7,7 +7,7 @@ Install a beginner friendly distribution to get up and running in GNU/Linux as q
 
 ## Prerequisites
 - Make sure you have completed all previous sections  
-- Ethernet cable
+- Ethernet cable (maybe)
 
 ----
 
@@ -25,7 +25,7 @@ The page linked below gives instructions on how to create a bootable Ubuntu USB 
 Insert the USB, boot your PC and make sure that the USB has boot priority. Connect your ethernet cable ready to download updates during installation
 
 ## Installation
-Once booted, select the `Install Ubuntu` option from the install screen
+Once booted, if you were able to install Archlinux without the ethernet cable then select the `Try Ubuntu` option, connect to your WiFi via the system menu (top right corner) then double click the install Ubuntu icon on the desktop, otherwise select the `Install Ubuntu` option from the install screen
 - Choose keyboard layout, continue
 - Normal installation, download updates and install third party software, continue
 - Choose something else option, continue
@@ -47,7 +47,7 @@ Click install now, ignore the warning and continue
 - Don't use active directory
 - Click continue
 
-When finished select restart now, remove the USB and hit enter
+When finished select restart now, remove the USB when prompted and hit enter
 
 ## Dual Boot
 When your computer restarts you should see the rEFInd menu now has an Ubuntu option (again you may need to mess with you BIOS to boot to rEFInd), check that you can boot into Ubuntu without issues. Once Ubuntu launches:
@@ -55,6 +55,12 @@ When your computer restarts you should see the rEFInd menu now has an Ubuntu opt
 - Remove ethernet cable
 - Open system menu (top right corner) and set up WiFi
 - If an update dialog appears run all updates, restart
+
+If you have graphics issues you may need to add proprietary drivers for your GPU.
+- click show applications (bottom left)
+- type `software & updates` and launch it
+- click on `additional drivers` tab and install appropriate drivers
+- you may need to reboot for drivers to take effect
 
 Boot into Ubuntu again as a final check, and check you can login and connect to the WiFi. Reboot and this time do the same for Archlinux, check you can launch it from rEFInd, login and use ping to check your WiFi
 
@@ -89,7 +95,7 @@ If you do nothing else, on the next boot rEFInd will use the default banner. To 
 - rename it to `refind_bg.png`
 - place it in the refind folder `/boot/efi/EFI/refind/`
 
-Alternatively use my image from this repo, installing it from the CLI in Archlinux. Download the image and move it to `/boot/efi/EFI/refind/` from your home folder. You will get a warning when using the `mv` command that it failed to preserive ownership, you can ignore this warning, the file has been moved but now marked as owned by root
+Alternatively use my image from this repo, installing it from the CLI in Archlinux. Download the image and move it to `/boot/efi/EFI/refind/` from your home folder. You will get a warning when using the `mv` command that it failed to preserve ownership, you can ignore this warning, the file has been moved but now marked as owned by root
 ```
 wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/wallpapers/refind_bg.png
 doas mv refind_bg.png /boot/efi/EFI/refind
@@ -98,7 +104,7 @@ doas mv refind_bg.png /boot/efi/EFI/refind
 ## Clean up rEFInd menu
 To make Archlinux and Ubuntu boot in a quiet clean way with minimal console log message we can add custom menu entries. Use vim to adjust the file `/boot/efi/EFI/refind/refind.conf`:
 ```
-lsblk -o name,label,partlabel,uuid,partuuid
+lsblk -o name,label,partlabel,partuuid
 doas vim /boot/efi/EFI/refind/refind.conf
 ```
 

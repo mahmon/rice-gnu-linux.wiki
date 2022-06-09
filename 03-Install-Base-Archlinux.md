@@ -17,7 +17,7 @@ Mount ROOT partition
 mount /dev/sda3 /mnt
 ```
 
-Mount BOOT partition, not that this differs from the Archlinux wiki by adding the efi subdirectory, this will help with the dual boot process with Ubuntu later
+Mount BOOT partition. Note that this differs from the Archlinux wiki by adding the `efi` subdirectory, this will help with the dual boot process with Ubuntu later
 ```
 mkdir /mnt/boot
 mkdir /mnt/boot/efi
@@ -67,8 +67,7 @@ Run hardware clock to generate /etc/adjtime:
 hwclock --systohc
 ```
 
-Edit /etc/locale.gen and uncomment en_US.UTF-8 UTF-8 and other needed locales
-Note that you need the US locale for steam to run
+Edit `/etc/locale.gen` and uncomment `en_US.UTF-8 UTF-8` and other needed locales. Note that you need the US locale for steam to run
 ```
 vim /etc/locale.gen
 i - insert mode
@@ -81,7 +80,7 @@ Generate the locales by running:
 locale-gen
 ```
 
-Create the locale.conf file, and set the LANG variable accordingly:
+Create the `locale.conf` file, and set the LANG variable accordingly
 ```
 echo LANG=en_GB.UTF-8 > /etc/locale.conf
 export LANG=en_GB.UTF-8

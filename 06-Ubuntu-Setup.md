@@ -23,7 +23,9 @@ Right click desktop and click `Desktop Icons Settings` to open `Appearance` dial
 - Note the question mark in blue circle app, this is the Ubuntu help app which is worth reading
 
 ## Add missing label
-Use the `super` key (generally the one with the Windows symbol) to open the `Activities` view and start typing `ubuntu software` press return to launch it. From there, top left to search for `gparted`. Install and run this, it will be useful later if we decide to resize and partitions for adding in other distros. Close ubuntu software and use super key to launch `gparted`. Notice that the Ubuntu partition has a blank space under label, close gparted
+Use the `super` key (generally the one with the Windows symbol) to open the `Activities` view and start typing `ubuntu software` press return to launch it. From there, top left to search for `gparted`. Install and run this, it will be useful later if we decide to resize and partitions for adding in other distros.
+
+Close ubuntu software and use super key to launch `gparted`. Notice that the Ubuntu partition has a blank space under label, close gparted
 
 Open a terminal with the keyboard shortcut `CTRL+ALT+t` and enter the following commands to show labels, update them and reshow them. Be sure to use the correct partition number for your setup
 ```
@@ -63,20 +65,22 @@ Click the Dropbox icon in the system menu and select `Preferences`
 ## Move Home folders
 Each of the Home folders - Documents, Downloads, Music, Pictures, Videos - are easily accessed via the Home folder and the side bar in the file manager. Accessing the UserData volume is a little more cumbersome. By using symbolic links we can move each of those folders to our Dropbox folder on UserData to make sure they are backed up to the cloud and accessible from Archlinux later on whilst still being able to access them conveniently from the Home folder and sidebar.
 
-The following two commands will move the Documents folder from Home to Dropbox and create a symbolic link in the Home folder to the folder now move into UserData/Dropbox. Amazingly the links the in sidebar of the file manager will still work
+The following three commands will make a new directory in your Dropbox folder, write a test file to that directory and then create a symbolic link from the Home folder to the folder just created. Repeat this three commands for Documents, Downloads, Music, Pictures and Videos. Amazingly the links the in sidebar of the file manager will still work. It is important that there is always at least one file in each directory, hence the test files created here
 ```
-mv /home/yourusername/Documents /media/yourusername/UserData/Dropbox
-ln -s /media/yourusername/UserData/Dropbox/Music /home/yourusername/Documents
+mkdir /media/yourusername/UserData/Dropbox/Documents
+echo testtext > /media/yourusername/UserData/Dropbox/Documents/testfile
+ln -s /media/yourusername/UserData/Dropbox/Documents /home/yourusername/Documents
 ```
 
 ## Software and files
-Now begins the process of transferring files form your old system to the new one (Dropbox can be a big help with this process) and finding GNU/Linux versions of software and applications that were only supported on your old system. The following table shows software that I used on MacOS and now use on GNU/Linux to perform the same task
+Now begins the process of transferring files form your old system to the new one (Dropbox can be a big help with this process) and finding GNU/Linux versions of software and applications that were only supported on your old system. The following table shows software that I used on MacOS and now use on GNU/Linux to perform the same task. The list will grow as I become used to working in GNU/Linux. Beneath the table is more information about my migration process for each application
 
 |Task |MacOS application |GNU/Linux alternative |
 |:--- |:--- |:--- |
-|Word processing |Pages |LibreOffice Writer |
+|Web browser |Safari |Firefox |
 
-This list will grow and change as I become used to working in GNU/Linux
+**Firefox**
+Lorem ipsum delor et sumet
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/05-Install-Ubuntu) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/07-TBC) >

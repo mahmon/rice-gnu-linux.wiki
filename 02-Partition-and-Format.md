@@ -31,7 +31,7 @@ Partition disk in fdisk, enter command mode
 ```
 fdisk /dev/sda
 ```
-Create new GPT partition label
+Create new GPT disklabel
 ```
 g
 ```
@@ -45,7 +45,11 @@ fdisk -l
 ```
 
 ## Create partitions
-The following process is based on my set up which consists of a 120GB SSD for the operating systems and a seperate HDD for all user data storage. If you have a bigger SSD you can increase the suggested size for the GNU/Linux partitions (I would not recommend a multiboot if your SSD is smaller) and if you are only working with one HDD not two seperate drives then add one more partition that you will use for user data. It is important that there is a seperate partition for UserData so that we can swap between distros and still access all our files
+The following process is based on my set up which consists of a 120GB SSD for the operating systems and a large separate HDD for all user data storage
+
+If you have a bigger SSD you can increase the suggested size for the GNU/Linux partitions (I would not recommend a multi-boot if your SSD is smaller) and if you are only working with a single SDD or HDD, not two separate drives, then add one more partition at the end that you will use for user data
+
+It is important that there is a separate partition for UserData so that we can swap between distros and still access all our files
 
 Create required partition table in fdisk, enter command mode
 ```
@@ -73,6 +77,10 @@ Last sector set to +1000 MiB. Remove any existing signature
 Partition type
 ```
 t
+```
+Partition number
+```
+1
 ```
 EFI System
 ```
@@ -204,7 +212,7 @@ fdisk -l /dev/sda -o device,name,size,type
 _If you need to update these later you may need to use e2label, fatlabel or gdisk_
 
 ## UserData
-Repeat the above process for your HDD creating one partition that uses all the space and labelling it UserData
+Repeat the above process for your separate HDD creating one partition that uses all the space and labelling it UserData
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/03-Install-Base-Archlinux) >
