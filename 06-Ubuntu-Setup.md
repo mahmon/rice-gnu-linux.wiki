@@ -1,5 +1,5 @@
 ## Objectives
-Clean up and prepare our Ubuntu installation for migrating over to GNU/Linux as our daily driver
+Clean up and prepare our Ubuntu installation for migrating over to GNU/Linux as our daily driver  
 - Clean up the Ubuntu interface
 - Set up folder structure
 - Install GNU/Linux software alternatives
@@ -12,8 +12,7 @@ Clean up and prepare our Ubuntu installation for migrating over to GNU/Linux as 
 ----
 
 ## Clean up desktop
-Open settings in the system menu, turn off natural scrolling in `Mouse & Touchpad` section then close settings.
-Right click desktop and click `Desktop Icons Settings` to open `Appearance` dialog
+Open settings in the system menu, turn off natural scrolling in `Mouse & Touchpad` section then close settings. Right click desktop and click `Desktop Icons Settings` to open `Appearance` dialog  
 - Choose `Dark theme`
 - Under Desktop Icons turn off `Show Personal folder`
 - Expand Configure dock behaviour and uncheck the `Include Unmounted Volumes` and `Include Network Volumes`
@@ -23,19 +22,19 @@ Right click desktop and click `Desktop Icons Settings` to open `Appearance` dial
 - Note the question mark in blue circle app, this is the Ubuntu help app which is worth reading
 
 ## Add missing label
-Use the `super` key (generally the one with the Windows symbol) to open the `Activities` view and start typing `ubuntu software` press return to launch it. From there, top left to search for `gparted`. Install and run this, it will be useful later if we decide to resize and partitions for adding in other distros.
+Use the `super` key (generally the one with the Windows symbol) to open the `Activities` view and start typing `ubuntu software` press return to launch it. From there, top left to search for `gparted`. Install and run this, it will be useful later if we decide to resize and partitions for adding in other distros  
 
-Close ubuntu software and use super key to launch `gparted`. Notice that the Ubuntu partition has a blank space under label, close gparted
+Close ubuntu software and use super key to launch `gparted`. Notice that the Ubuntu partition has a blank space under label, close gparted  
 
-Open a terminal with the keyboard shortcut `CTRL+ALT+t` and enter the following commands to show labels, update them and reshow them. Be sure to use the correct partition number for your setup
+Open a terminal with the keyboard shortcut `CTRL+ALT+t` and enter the following commands to show labels, update them and reshow them. Be sure to use the correct partition number for your setup  
 ```
 lsblk -o name,label,partlabel
 sudo e2label /dev/sda4 Ubuntu
 ```
-The blank space should now be replaced with `Ubuntu`, you can run gparted again to double check. Exit terminal by entering the `exit` command
+The blank space should now be replaced with `Ubuntu`, you can run gparted again to double check. Exit terminal by entering the `exit` command  
 
 ## Mount UserData
-Launch `disks` using the super key and typing disks, return.
+Launch `disks` using the super key and typing disks, return  
 - Select primary disk
 - Highlight UserData partition
 - Click play button to mount partition
@@ -44,42 +43,52 @@ Launch `disks` using the super key and typing disks, return.
 - Check mount at system startup and show in user interface
 - Change mount point to `/media/yourusername/UserData`, click ok
 - Click settings cog and click Take Ownership
-- Enable recursive mode, click ok
+- Enable recursive mode, click ok  
 
 If you now close everything and reboot you should see the UserData volume is mounted and shown in the dock automatically.
 
 ## Install Dropbox
-Download the dropbox `.deb` package from [https://www.dropbox.com/install](https://www.dropbox.com/install). Open a terminal and install with the following command (swap Xs for the version number you have downloaded). The command assumes that your current working directory is your home folder. The command `pwd` should output `/home/yourusername` if not then use this command `cd /home/yourusername`. Note that the Dropbox version on the Ubuntu software store is often several versions behind the version you get direct from Dropbox, hence why we install it direct
+Download the dropbox `.deb` package from [https://www.dropbox.com/install](https://www.dropbox.com/install). Open a terminal and install with the command below (swap Xs for the version number you have downloaded)  
+
+_The command assumes that your current working directory is your home folder. The command `pwd` should output `/home/yourusername` if not then use this command `cd /home/yourusername`. Note that the Dropbox version on the Ubuntu software store is often several versions behind the version you get direct from Dropbox, hence why we install it direct_  
 ```
 sudo apt install ./Downloads/dropbox_XXX.XX.XX_amd64.deb
 nautilus --quit
 dropbox start -i
 ```
+A browser will open for you to sign in to Dropbox, this process will fail if you are trying to add more devices than your plan allows. Sign in and if necessary use `CTRL+c` to exit the process on the terminal and `exit`  
 
-A browser will open for you to sign in to Dropbox, this process will fail if you are trying to add more devices than your plan allows. Sign in and if necessary use `CTRL+c` to exit the process on the terminal and `exit`.
-
-Click the Dropbox icon in the system menu and select `Preferences`
+Click the Dropbox icon in the system menu and select `Preferences`  
 - Under general tab check Start Dropbox on system startup
 - Under Sync tab move Dropbox location to `/media/yourusername/UserData`
 
 ## Move Home folders
-Each of the Home folders - Documents, Downloads, Music, Pictures, Videos - are easily accessed via the Home folder and the side bar in the file manager. Accessing the UserData volume is a little more cumbersome. By using symbolic links we can move each of those folders to our Dropbox folder on UserData to make sure they are backed up to the cloud and accessible from Archlinux later on whilst still being able to access them conveniently from the Home folder and sidebar.
+Each of the Home folders - _Documents, Downloads, Music, Pictures, Videos_ - are easily accessed via the Home folder and the side bar in the file manager. Accessing the UserData volume is a little more cumbersome. By using symbolic links we can move each of those folders to our Dropbox folder on UserData to make sure they are backed up to the cloud and accessible from Archlinux later on whilst still being able to access them conveniently from the Home folder and sidebar  
 
-The following three commands will make a new directory in your Dropbox folder, write a test file to that directory and then create a symbolic link from the Home folder to the folder just created. Repeat this three commands for Documents, Downloads, Music, Pictures and Videos. Amazingly the links the in sidebar of the file manager will still work. It is important that there is always at least one file in each directory, hence the test files created here
+The four commands below will:  
+- Delete the original directory
+- Make a new version of the directory in your Dropbox folder
+- Write a test file to that directory
+- Create a symbolic link from the Home directory to the directory just created
+
+Repeat these four commands for Documents, Downloads, Music, Pictures and Videos
+
+_Amazingly the links the in sidebar of the file manager will still work. It is important that there is always at least one file in each directory, hence the test files created here_  
 ```
+rm -d /home/yourusername/Documents
 mkdir /media/yourusername/UserData/Dropbox/Documents
 echo testtext > /media/yourusername/UserData/Dropbox/Documents/testfile
 ln -s /media/yourusername/UserData/Dropbox/Documents /home/yourusername/Documents
 ```
 
 ## Software and files
-Now begins the process of transferring files form your old system to the new one (Dropbox can be a big help with this process) and finding GNU/Linux versions of software and applications that were only supported on your old system. The following table shows software that I used on MacOS and now use on GNU/Linux to perform the same task. The list will grow as I become used to working in GNU/Linux. Beneath the table is more information about my migration process for each application
+Now begins the process of transferring files form your old system to the new one (Dropbox can be a big help with this process) and finding GNU/Linux versions of software and applications that were only supported on your old system. The following table shows software that I used on MacOS and now use on GNU/Linux to perform the same task. The list will grow as I become used to working in GNU/Linux. Beneath the table is more information about my migration process for each application  
 
 |Task |MacOS application |GNU/Linux alternative |
 |:--- |:--- |:--- |
 |Web browser |Safari |Firefox |
 
-**Firefox**
+**Firefox**  
 Lorem ipsum delor et sumet
 
 ----

@@ -1,5 +1,5 @@
 ## Objectives
-To record a process for the complete beginner to get started with GNU/Linux. This is a refined record of my own process of migrating from MacOS to GNU/Linux, it is a live document that is updated as I discover things along the way. Main aims:
+To record a process for the complete beginner to get started with GNU/Linux. This is a refined record of my own process of migrating from MacOS to GNU/Linux, it is a live document that is updated as I discover things along the way. Main aims:  
 - Install Archlinux
 - Also install Ubuntu; a beginner friendly GNU/Linux distribution
 - Learn the basics of the command line along the way
@@ -14,4 +14,3 @@ To record a process for the complete beginner to get started with GNU/Linux. Thi
 
 ----
 | [next](https://github.com/mahmon/rice-gnu-linux/wiki/01-Live-Boot-And-Internet) >
-
