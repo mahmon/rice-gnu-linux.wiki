@@ -81,15 +81,36 @@ echo testtext > /media/yourusername/UserData/Dropbox/Documents/testfile
 ln -s /media/yourusername/UserData/Dropbox/Documents /home/yourusername/Documents
 ```
 
-## Software and files
-Now begins the process of transferring files form your old system to the new one (Dropbox can be a big help with this process) and finding GNU/Linux versions of software and applications that were only supported on your old system. The following table shows software that I used on MacOS and now use on GNU/Linux to perform the same task. The list will grow as I become used to working in GNU/Linux. Beneath the table is more information about my migration process for each application  
+## Software and data
+Now begins the process of transferring files form your old system to the new one (Dropbox can be a big help with this process) and finding GNU/Linux versions of software and applications that were only supported on your old system.  
+
+The following table shows software from MacOS that you can use on GNU/Linux to perform the same task. The list will grow as I become used to working in GNU/Linux. Beneath the table is more information about the migration process for each application  
 
 |Task |MacOS application |GNU/Linux alternative |
 |:--- |:--- |:--- |
+|File storage |iCloud |Dropbox |
 |Web browser |Safari |Firefox |
 
+**Dropbox**  
+This is simply a case of moving all of your personal files to your Dropbox directory on MacOS, assuming that your are signed into the same account on both MacOS and Ubuntu. Note that on MacOS there may be files stored locally, on iCloud or both. This is a chance to organise your files into a single location; the Dropbox folder  
+
+_Do not wipe or cease using MacOS until all files are available in Dropbox AND have uploaded to the Dropbox cloud_  
+
 **Firefox**  
-Lorem ipsum delor et sumet
+Sign up for a Firefox account using Safari as this will save your password in your MacOS keychain, be sure to set up 2FA and store your recovery key, if you lose your password you lose your data  
+
+Next in the Safari menu bar choose `File > Export > Passwords` and save your passwords as a `Passwords.csv` on your desktop. Quit Safari and install Firefox browser on MacOS, launch it and sign in to your Firefox account  
+
+Firefox does not support importing passwords from file by default, enable that options as follows:  
+- Open Firefox and type `about:config` in the address bar
+- click on "Accept the risk and continue" to open Advanced preferences
+- type `signon.management.page.fileImport.enabled` in the search box
+- double-click on the `signon.management.page.fileImport.enabled` parameter to change its value from false to true
+- restart Firefox  
+
+Now open `about:logins` by typing that in the address bar or clicking the hamburger menu and clicking `Passwords`. Click the three dots top right of the page and you should now see the option to import from file, follow the on screen prompts. Next import Safari bookmarks into Firefox by clicking `File > Import From Another Browser` and follow the on screen prompts. Once you have imported and synced all passwords, sign out of Firefox and sign back in  
+
+Finally, back on Ubuntu install Firefox from the `Ubuntu Software` app and sign in
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/05-Install-Ubuntu) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/07-TBC) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/05-Install-Ubuntu) | 
