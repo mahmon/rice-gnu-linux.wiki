@@ -23,7 +23,7 @@ The page linked below gives instructions on how to create a bootable Ubuntu USB 
 Insert the USB, boot your PC and make sure that the USB has boot priority. Connect your ethernet cable ready to download updates during installation  
 
 ## Installation
-Once booted, if you were able to install Archlinux without the ethernet cable then select the `Try Ubuntu` option, connect to your WiFi via the system menu (top right corner) then double click the install Ubuntu icon on the desktop, otherwise select the `Install Ubuntu` option from the install screen  
+Once booted, if you were able to install Archlinux without the ethernet cable then select the `Try Ubuntu` option, connect to your WiFi via the system menu (top right corner) then double click the install Ubuntu icon on the desktop, otherwise connect your ethernet cable and select the `Install Ubuntu` option from the install screen  
 - Choose keyboard layout, continue
 - Normal installation, download updates and install third party software, continue
 - Choose something else option, continue
@@ -130,7 +130,7 @@ menuentry "Ubuntu" {
 }
 ```
 
-Reboot and test the new Ubuntu icon loads Ubuntu. Finally reboot to rEFInd menu and for each boot icon other than the two we have just added select the icon and press delete to hide it. You can use the manage hidden tags tool to unhide these icons if required  
+Reboot and test the new Ubuntu icon loads Ubuntu. Finally reboot to rEFInd menu and for each boot icon other than the two we have just added select the icon and press delete to hide it. You can use the manage hidden tags tool to unhide these icons if required. Note that each time you update Ubuntu you may get a new icon added to the rEFInd menu, you can hide this using the minus key and keep using this custom entry  
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/04-Initial-Archlinux-Setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) >

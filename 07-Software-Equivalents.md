@@ -10,7 +10,7 @@ Install GNU/Linux software equivalents of all MacOS apps used and begin process 
 
 ----
 ## Git setup
-Before proceeding setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. I use [Atom](https://atom.io/) for my code editor as it is platform agnostic and has git integration built in. 
+Before proceeding setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. I use [Atom](https://atom.io/) for my code editor as it is platform agnostic and has git integration built in.
 
 
 

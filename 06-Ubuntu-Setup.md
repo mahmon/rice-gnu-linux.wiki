@@ -21,12 +21,12 @@ Open settings in the system menu, turn off natural scrolling in `Mouse & Touchpa
 - Click and drag to rearrange the order of icons
 - Note the question mark in blue circle app, this is the Ubuntu help app which is worth reading
 
-## Add missing label
+## Add missing labels
 Use the `super` key (generally the one with the Windows symbol) to open the `Activities` view and start typing `ubuntu software` press return to launch it. From there, top left to search for `gparted`. Install and run this, it will be useful later if we decide to resize and partitions for adding in other distros  
 
 Close ubuntu software and use super key to launch `gparted`. Notice that the Ubuntu partition has a blank space under label, close gparted  
 
-Open a terminal with the keyboard shortcut `CTRL+ALT+t` and enter the following commands to show labels, update them and reshow them. Be sure to use the correct partition number for your setup  
+Open a terminal with the keyboard shortcut `CTRL+ALT+t` and enter the following commands to show labels, update them and reshow them with `e2label` if any are still missing. Be sure to use the correct partition number for your setup  
 ```
 lsblk -o name,label,partlabel
 sudo e2label /dev/sda4 Ubuntu
@@ -73,7 +73,7 @@ The four commands below will:
 
 Repeat these four commands for Documents, Downloads, Music, Pictures and Videos
 
-_Amazingly the links the in sidebar of the file manager will still work. It is important that there is always at least one file in each directory, hence the test files created here_  
+_Amazingly the links the in sidebar of the file manager will still work. It is important that there is always at least one file in each directory, hence the test files created here, If you already have these folders in your dropbox account simply miss the second and third commands below_  
 ```
 rm -d /home/yourusername/Documents
 mkdir /media/yourusername/UserData/Dropbox/Documents

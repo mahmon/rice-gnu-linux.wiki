@@ -34,7 +34,7 @@ pacstrap /mnt base base-devel linux linux-firmware
 ```
 Install Network Manager, Vim and other essentials  
 ```
-pacstrap /mnt networkmanager vim man-db git wget
+pacstrap /mnt networkmanager vim man-db git wget gdisk
 ```
 
 ## Configure the system
@@ -126,21 +126,21 @@ Run the install script to install refind to the ESP partition
 ```
 refind-install
 ```
-This will generate the file `/boot/refind_linux.conf`. As we are logged in chroot this will need updating with the correct values to avoid kernel panic on the next boot. Get the UUID of the partition on which we installed Archlinux  
+This will generate the file `/boot/refind_linux.conf`. As we are logged in chroot this will need updating with the correct values to avoid kernel panic on the next boot. First exit the chroot environment  
+```
+exit
+```
+Then get the UUID of the Archlinux partition, make a note of the UUID  
 ```
 lsblk -o name,label,uuid
 ```
-Now replace the contents of `/boot/refind_linux.conf` using the UUID of the Archlinux partition  
+Finally, replace the contents of `/mnt/boot/refind_linux.conf` using the UUID of the Archlinux partition  
 ```
 vim /boot/refind_linux.conf
 "Boot using default options" "root=UUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX rw"
 ```
 
 ## Reboot
-Exit the chroot environment  
-```
-exit
-```
 Power off the machine  
 ```
 poweroff
