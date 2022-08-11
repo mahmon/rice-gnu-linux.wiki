@@ -9,8 +9,11 @@ Install GNU/Linux software equivalents of all MacOS apps used and begin process 
 - Have completed the transfer of all your data to a cloud service such as Dropbox
 
 ----
-## Git setup
-Before proceeding setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. I use [Atom](https://atom.io/) for my code editor as it is platform agnostic and has git integration built in.
+## Atom and Git
+Before proceeding, setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. I use [Atom](https://atom.io/) for my code editor as it is platform agnostic and has git integration built in. Follow the instructions here to [install Atom](https://flight-manual.atom.io/getting-started/sections/installing-atom/)  
+
+Lorem
+
 
 
 
