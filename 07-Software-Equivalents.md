@@ -10,11 +10,17 @@ Install GNU/Linux software equivalents of all MacOS apps used and begin process 
 
 ----
 ## Atom and Git
-Before proceeding, setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. I use [Atom](https://atom.io/) for my code editor as it is platform agnostic and has git integration built in. Follow the instructions here to [install Atom](https://flight-manual.atom.io/getting-started/sections/installing-atom/)  
+Before proceeding, setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine.  
 
-Lorem
+I use [Atom](https://atom.io/) for my code editor as it is platform agnostic and has git integration built in. Follow the instructions here to [install Atom](https://flight-manual.atom.io/getting-started/sections/installing-atom/). Note that Git command line tools are installed by default when you install Atom.  
 
+Once Atom is installed, install the `sync-settings` package with the atom package manager  
+```
+apm install sync-settings
+```
+Open preferences with `CTRL + ,`, find the sync-settings package, click on the settings for that package and enter a Personal Access Token and a Gist ID. This will then synchronise your set up, packages and themes so you can back up your set up  
 
+When you open or create a project open the Git tab and enter the user name and email associated with your GitHub account to make commits with the correct credentials.
 
 
 
