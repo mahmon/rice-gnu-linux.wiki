@@ -10,10 +10,18 @@ Install GNU/Linux software equivalents of all MacOS apps used and begin process 
 
 ----
 ## Code and Git
-Before proceeding, setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. First install git via the command line   
+Setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. First install git via the command line and set name and email to use for all commits and repos   
 ```
 sudo apt install git
+git config --global user.email "github_email"
+git config --global user.name "github_username"
 ```
+The install GitHub command line tools and authenticate via the command line with a personal access token
+``` 
+sudo apt install gh
+gh auth login
+```
+
 
 
 
