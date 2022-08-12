@@ -29,8 +29,6 @@ git add -A
 git commit -m 'message here'
 # Push the repo changes to GitHub
 git push
-# If working on a different machine you may need to pull changes if Dropbox is not up to date
-git pull
 ```
 
 ## Software alternatives
