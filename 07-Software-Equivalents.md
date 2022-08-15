@@ -17,7 +17,7 @@ git config --global user.email "github_email"
 git config --global user.name "github_username"
 ```
 The install GitHub command line tools and authenticate via the command line with a personal access token
-``` 
+```
 sudo apt install gh
 gh auth login
 ```
@@ -37,10 +37,10 @@ Now begins the process of finding GNU/Linux versions of software and application
 |Task |MacOS application |GNU/Linux alternative |
 |:--- |:--- |:--- |
 |Web browser |Safari |Firefox |
-|Email |Mail |Thunderbird |
-|Calendar |iCal |??? |
-|Word Processing |Pages |??? |
-|Spreadsheets |Numbers |??? |
+|Email |Mail |iCloud Web App |
+|Calendar |iCal |iCloud Web App |
+|Word Processing |Pages |LibreOffice Writer |
+|Spreadsheets |Numbers |LibreOffice Calc |
 
 ### Firefox  
 Sign up for a Firefox account using Safari as this will save your password in your MacOS keychain, be sure to set up 2FA and store your recovery key, if you lose your password you lose your data  
@@ -58,21 +58,47 @@ Now open `about:logins` by typing that in the address bar or clicking the hambur
 
 Finally, back on Ubuntu install Firefox from the `Ubuntu Software` app and sign in  
 
-### Thunderbird Mail  
-Thunderbird is installed on Ubuntu by default. The first time you launch Thunderbird it will ask you to set up your account, if not open the hamburger menu and click on `Account Settings`. Click `Add Mail Account` under `Account Actions`  
+### iCloud Web App 
+As I am still using an iPhone and iPad as my mobile devices it makes sense to keep using Apple's mail for email and iCal for calendar. For any desktop OS it these can be accessed via [icloud.com](https://www/icloud.com)  
 
-Note that you need your `@me.com` email address and an [app specific password](https://support.apple.com/en-gb/HT204397) to login to your iCloud account. [This article](https://discussions.apple.com/thread/3880703) may help to trouble shoot the settings if you have any problems  
+However, for the sake of convenience it would be nice to be able to launch iCloud as a desktop app for easy access to Mail and iCal. This can be easily achieved with a CLI program called [natifier](https://github.com/nativefier/nativefier)  
 
-Once set up you may need to tweak various settings such as adding your iCloud email in place of your me.com email. For the layout I prefer vertical view
+Check the repo for all the documentation or install as follows  
+```
+# install nodejs and node package manager
+# then install nativefier via node package manager
+sudo apt install nodejs
+sudo apt install npm
+sudo npm install -g nativefier
+```
+Once nativefier is installed a web app can be created from any URL with a single line of code. First make a directory to store any webapps to keep things tidy (assuming your are currently in your home folder), cd into that directory and then run nativefier to create the app  
+```
+mkdir webApps
+cd webApps
+nativefier -n iCloud -p linux -a x64 \
+--disable-dev-tools --single-instance https://www.icloud.com
+```
+The flags `n`,`p` and `a` set values for the app name, the platform and the architecture and the final value is the URL of the site we are creating the app. Once complete there will be a new directory in webApps called iCloud-linux-x64, cd into this directory and launch the app to test
+```
+cd iCloud-linux-x64
+./iCloud
+```
+To add this app to the Applications Launcher, cd into `~/.local/share/applications` and create a custom Desktop Entry with vim called `icloud.desktop`   
+```
+[Desktop Entry]
+Type=Application
+Name=iCloud
+Path=/home/wayner/webApps/iCloud-linux-x64
+Exec=/home/wayner/webApps/iCloud-linux-x64/iCloud
+Icon=/home/wayner/webApps/iCloud-linux-x64/resources/app/icon.png
+```
+Once the app is in the launcher you can right click the icon to move it to favourites   
 
-### Calendar
-ToDo  
+### LibreOffice Writer
+LibreOffice Writer is a word processing app. The interface more closely resembles Microsoft Word than Apple Pages, however it can open `.pages` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.odt` files  
 
-### Word Processing
-ToDo  
-
-### Spreadsheets
-ToDo  
+### LibreOffice Calc
+LibreOffice Calc is a spreadsheet app. The interface more closely resembles Microsoft Exel than Apple Number, however it can open `.numbers` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.ods` files  
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) |
