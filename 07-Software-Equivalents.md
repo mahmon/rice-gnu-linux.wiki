@@ -21,7 +21,7 @@ The install GitHub command line tools and authenticate via the command line with
 sudo apt install gh
 gh auth login
 ```
-Once Git and GitHub are set up any text editor can be used to edit the wiki files (I am using the default text editor in Ubuntu for now) and the git repo can be managed in the CLI as follows, note that you must be in the repo directory for these commands to work   
+Once Git and GitHub are set up any text editor can be used to edit the wiki files. I am using the default text editor in Ubuntu for now but `vim` is also handy to have installed `sudo apt install vim`. The git repo can be managed in the CLI as follows, note that you must be in the repo directory for these commands to work   
 ```
 # Add all changes for a commit
 git add -A
@@ -61,7 +61,7 @@ Finally, back on Ubuntu install Firefox from the `Ubuntu Software` app and sign 
 ### iCloud Web App 
 As I am still using an iPhone and iPad as my mobile devices it makes sense to keep using Apple's mail for email and iCal for calendar. For any desktop OS it these can be accessed via [icloud.com](https://www/icloud.com)  
 
-However, for the sake of convenience it would be nice to be able to launch iCloud as a desktop app for easy access to Mail and iCal. This can be easily achieved with a CLI program called [natifier](https://github.com/nativefier/nativefier)  
+However, for the sake of convenience it would be nice to be able to launch iCloud as a desktop app for easy access to Mail and iCal. This can be easily achieved with a CLI program called [nativefier](https://github.com/nativefier/nativefier)  
 
 Check the repo for all the documentation or install as follows  
 ```
@@ -76,9 +76,11 @@ Once nativefier is installed a web app can be created from any URL with a single
 mkdir webApps
 cd webApps
 nativefier -n iCloud -p linux -a x64 \
---disable-dev-tools --single-instance https://www.icloud.com
+--height 1080 --width 1920 \
+--disable-dev-tools --single-instance \
+https://www.icloud.com
 ```
-The flags `n`,`p` and `a` set values for the app name, the platform and the architecture and the final value is the URL of the site we are creating the app. Once complete there will be a new directory in webApps called iCloud-linux-x64, cd into this directory and launch the app to test
+The flags `n`,`p` and `a` set values for the app name, the platform and the architecture, height and width set the size for the window on opening, the final value is the URL of the site we are creating the app. Once complete there will be a new directory in webApps called iCloud-linux-x64, cd into this directory and launch the app to test
 ```
 cd iCloud-linux-x64
 ./iCloud
@@ -95,10 +97,10 @@ Icon=/home/wayner/webApps/iCloud-linux-x64/resources/app/icon.png
 Once the app is in the launcher you can right click the icon to move it to favourites   
 
 ### LibreOffice Writer
-LibreOffice Writer is a word processing app. The interface more closely resembles Microsoft Word than Apple Pages, however it can open `.pages` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.odt` files  
+Ubuntu comes preinstalled with LibreOffice Writer, a word processing app. The interface more closely resembles Microsoft Word than Apple Pages, however it can open `.pages` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.odt` files  
 
 ### LibreOffice Calc
-LibreOffice Calc is a spreadsheet app. The interface more closely resembles Microsoft Exel than Apple Number, however it can open `.numbers` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.ods` files  
+Ubuntu comes preinstalled with LibreOffice Calc, a spreadsheet app. The interface more closely resembles Microsoft Exel than Apple Number, however it can open `.numbers` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.ods` files  
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) |
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-ricing-arch) >
