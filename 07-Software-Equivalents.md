@@ -9,7 +9,15 @@ Install GNU/Linux software equivalents of all MacOS apps used and begin process 
 - Have completed the transfer of all your data to a cloud service such as Dropbox
 
 ----
-## Git
+## QOL
+Before proceeding there are a few quality of life adjustments to make to our set up   
+
+Using the terminal can get annoying if we are several directories deep and have a long address prompt. First thing is to shorten the device name to something concise if it is too long, this is easily done in `Settings > About > Device Name`. The next thing is to trim the address of the current working directory to just show that directory and not all the levels before it. We can do this with vim in our home directory   
+```
+vim .bashrc
+# Add the follwoing line to the end of the file
+PROMPT_DIRTRIM=1
+```
 Setting up a code editor and Git / Github will allow me to continue the process of editing this wiki on the new machine. First install git via the command line and set name and email to use for all commits and repos   
 ```
 sudo apt install git
@@ -101,6 +109,16 @@ Ubuntu comes preinstalled with LibreOffice Writer, a word processing app. The in
 
 ### LibreOffice Calc
 Ubuntu comes preinstalled with LibreOffice Calc, a spreadsheet app. The interface more closely resembles Microsoft Exel than Apple Number, however it can open `.numbers` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.ods` files  
+
+## Other Applications
+The table below lists other applications that I use on MacOS that are also supported on GNU/Linux with any notes that you might need for installing or using them   
+
+|Task |Application |
+|:--- |:--- |
+|Lorem |Ipsum |
+
+### Ipsum  
+Lorem ipsum delor et sumet  
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-ricing-arch) >
