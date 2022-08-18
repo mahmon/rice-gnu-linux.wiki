@@ -143,9 +143,9 @@ Linux filesystem
 20
 ```
 
-_Make one more ROOT partition that uses all the remaining space (press return for last sector to select all remaining space)_  
+_Make another ROOT partition that is +68G for Ubuntu and then make one more ROOT partition that uses all the remaining space (press return for last sector to select all remaining space)_  
 
-_This gives one 48G partition for Archlinux and one slightly larger for Ubuntu_  
+_This gives one 48G partition for Archlinux one 68G for Ubuntu and the remainder will be used as a shared games partition. This assumes that you have an SSD of at least 250G, if not then the shared games partition will be included in the UserData partition below_  
 
 Now Write changes to disk and exit command mode with new partition table  
 ```
@@ -161,7 +161,8 @@ Check new partition table matches the table below
 |dev/sda1 | 1G | EFI System |
 |dev/sda2 | 8G | Linux swap |
 |dev/sda3 | 48G | Linux filesystem |
-|dev/sda4 | All remaining space | Linux filesystem |
+|dev/sda4 | 68G | Linux filesystem |
+|dev/sda5 | All remaining space | Linux filesystem |
 
 ## Format the partitions
 Format EFI partition as FAT 32, naming it ESP (short for EFI System Partition)  
@@ -176,6 +177,7 @@ Format the other partitions as Ext4, naming them accordingly
 ```
 mkfs.ext4 -L Archlinux /dev/sda3
 mkfs.ext4 -L Ubuntu /dev/sda4
+mkfs.ext4 -L Games /dev/sda5
 ```
 
 ## Label the partitions

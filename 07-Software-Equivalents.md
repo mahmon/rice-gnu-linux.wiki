@@ -115,10 +115,36 @@ The table below lists other applications that I use on MacOS that are also suppo
 
 |Task |Application |
 |:--- |:--- |
-|Lorem |Ipsum |
+|Gaming |Steam |
+|Social |Discord |
 
-### Ipsum  
-Lorem ipsum delor et sumet  
+### Steam  
+First download the .deb installer package from [Steam](https://store.steampowered.com/about/) then run it from your home folder with the following command   
+```
+sudo apt install ./Downloads/steam_latest.deb
+```
+A dialog window will open asking you to start Steam, this will then open a new terminal, follow all the terminal prompts to complete installation   
+
+Depending on your set up you may need to install a graphics card driver. First update and upgrade the system then check for recommended drivers   
+```
+sudo apt update && sudo apt upgrade -y
+ubuntu-drivers devices
+```
+If the output list a driver as recommended then you can auto install it with this command below, otherwise you may need to specify the driver for install   
+```
+sudo ubuntu-drivers autoinstall
+```
+Finally the following settings need to be adjusted aftert the first launch of steam. Relaunch Steam for these settings to take effect   
+- Settings > Interface > Set Library to open with Steam starts
+- Settings > Downloads > Steam Library Folders > + Games partition, Make Default
+- Settings > Steam Play > Advanced > Enable Steam Play for all other titles (latest Proton version) 
+
+### Discord
+Download the .deb installer package from [Discord](https://discord.com/) then run it from your home folder with the following command   
+```
+sudo apt install ./Downloads/discord-*.deb
+```
+On launch sign in and that's it  
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-ricing-arch) >

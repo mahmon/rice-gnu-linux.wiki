@@ -45,6 +45,8 @@ Launch `disks` using the super key and typing disks, return
 - Click settings cog and click Take Ownership
 - Enable recursive mode, click ok  
 
+_Repeat this process for the Games partition, changing the mount point to `/media/yourusername/Games`_   
+
 If you now close everything and reboot you should see the UserData volume is mounted and shown in the dock automatically.
 
 ## Install Dropbox
