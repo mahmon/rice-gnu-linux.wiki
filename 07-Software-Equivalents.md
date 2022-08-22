@@ -117,6 +117,7 @@ The table below lists other applications that I use on MacOS that are also suppo
 |:--- |:--- |
 |Gaming |Steam |
 |Social |Discord |
+|Image Manipulation |Gimp |
 
 ### Steam  
 First download the .deb installer package from [Steam](https://store.steampowered.com/about/) then run it from your home folder with the following command   
@@ -145,6 +146,11 @@ Download the .deb installer package from [Discord](https://discord.com/) then ru
 sudo apt install ./Downloads/discord-*.deb
 ```
 On launch sign in and that's it  
+
+### Gimp
+GNU Image Manipulation Program is a free open source program with much of the same capabilities as Photoshop. It can be easily installed from the Ubuntu Software App  
+
+Note that once installed the install button in the app store disappears and is replaced with a bin icon and a permissions button. Depending on your set up and needs you may want to adjust permissions to allow printing of documents and access to removable drives  
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-ricing-arch) >
