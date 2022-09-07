@@ -148,9 +148,18 @@ sudo apt install ./Downloads/discord-*.deb
 On launch sign in and that's it  
 
 ### Gimp
-GNU Image Manipulation Program is a free open source program with much of the same capabilities as Photoshop. It can be easily installed from the Ubuntu Software App  
+GNU Image Manipulation Program is a free open source program with much of the same capabilities as Photoshop. It can be easily installed from the Ubuntu Software App. Note that once installed the install button in the app store disappears and is replaced with a bin icon and a permissions button. Depending on your set up and needs you may want to adjust permissions to allow printing of documents and access to removable drives  
 
-Note that once installed the install button in the app store disappears and is replaced with a bin icon and a permissions button. Depending on your set up and needs you may want to adjust permissions to allow printing of documents and access to removable drives  
+### Dungeondraft
+I use this app for drawing maps for D&D games. Once purchased from their site, [Dungeondraft](https://dungeondraft.net/), Download the .deb package from your account at [Humble Bundle](https://www.humblebundle.com/) then install it from the command line with the following command   
+```
+sudo apt install ./Downloads/Dungeondraft-*.deb
+
+```
+Open via the Applications menu or right click and add to favourites   
+
+### VLC Media Player
+VLC is an open source media player that can play just about anything, inclduing DVDs. It can be easily installed from the Ubuntu Software App  
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-ricing-arch) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-back-to-arch) >
