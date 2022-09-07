@@ -13,4 +13,4 @@ todo
 ```
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/08-back-to-arch) | 
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/08-back-to-archlinux) | 

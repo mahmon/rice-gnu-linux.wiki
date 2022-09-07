@@ -162,4 +162,4 @@ Open via the Applications menu or right click and add to favourites
 VLC is an open source media player that can play just about anything, inclduing DVDs. It can be easily installed from the Ubuntu Software App  
 
 ----
-< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-back-to-arch) >
+< [previous](https://github.com/mahmon/rice-gnu-linux/wiki/06-ubuntu-setup) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/08-back-to-archlinux) >
