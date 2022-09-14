@@ -20,10 +20,10 @@ The page linked below gives instructions on how to create a bootable Ubuntu USB 
 [https://ubuntu.com/tutorials/install-ubuntu-desktop#3-create-a-bootable-usb-stick](https://ubuntu.com/tutorials/install-ubuntu-desktop#3-create-a-bootable-usb-stick)
 
 ## Boot the live environment
-Insert the USB, boot your PC and make sure that the USB has boot priority. Connect your ethernet cable ready to download updates during installation  
+Insert the USB, boot your PC and make sure that the USB has boot priority. Connect your Ethernet cable ready to download updates during installation  
 
 ## Installation
-Once booted, if you were able to install Archlinux without the ethernet cable then select the `Try Ubuntu` option, connect to your WiFi via the system menu (top right corner) then double click the install Ubuntu icon on the desktop, otherwise connect your ethernet cable and select the `Install Ubuntu` option from the install screen  
+Once booted, if you were able to install Archlinux without the Ethernet cable then select the `Try Ubuntu` option, connect to your Wi-Fi via the system menu (top right corner) then double click the install Ubuntu icon on the desktop, otherwise connect your Ethernet cable and select the `Install Ubuntu` option from the install screen  
 - Choose keyboard layout, continue
 - Normal installation, download updates and install third party software, continue
 - Choose something else option, continue
@@ -34,7 +34,7 @@ On the next screen you are presented with all the partitions we set up earlier:
 - Use as Ext4 journaling file system
 - Format the partition
 - Set mount point to `/`
-- Click ok
+- Click OK
 
 On the Device for boot loader installation section  
 - select the ESP partition `/dev/sda1`
@@ -49,10 +49,10 @@ When finished select restart now, remove the USB when prompted and hit enter
 
 ## Dual Boot
 When your computer restarts you should see the rEFInd menu now has an Ubuntu option (again you may need to mess with you BIOS to boot to rEFInd), check that you can boot into Ubuntu without issues. Once Ubuntu launches:  
-- Complete initial set up dialog
-- Remove ethernet cable
-- Open system menu (top right corner) and set up WiFi
-- If an update dialog appears run all updates, restart
+- Complete initial set up dialogue
+- Remove Ethernet cable
+- Open system menu (top right corner) and set up Wi-Fi
+- If an update dialogue appears run all updates, restart
 
 If you have graphics issues you may need to add proprietary drivers for your GPU  
 - click show applications (bottom left)
@@ -60,7 +60,7 @@ If you have graphics issues you may need to add proprietary drivers for your GPU
 - click on `additional drivers` tab and install appropriate drivers
 - you may need to reboot for drivers to take effect
 
-Boot into Ubuntu again as a final check, and check you can login and connect to the WiFi. Reboot and this time do the same for Archlinux, check you can launch it from rEFInd, login and use ping to check your WiFi  
+Boot into Ubuntu again as a final check, and check you can login and connect to the Wi-Fi. Reboot and this time do the same for Archlinux, check you can launch it from rEFInd, login and use ping to check your Wi-Fi  
 
 ## Style rEFInd to look good
 The following sections will be carried out in Archlinux as that is where we initially installed rEFInd. First boot into Archlinux then add a rEFInd theme, this one is simple and easy to work with:  

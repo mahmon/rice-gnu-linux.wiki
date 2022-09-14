@@ -122,7 +122,7 @@ Install the rEFInd and efibootmgr packages. Do not shutdown your system until yo
 ```
 pacman -S refind
 ```
-Run the install script to install refind to the ESP partition  
+Run the install script to install rEFInd to the ESP partition  
 ```
 refind-install
 ```
@@ -151,7 +151,7 @@ EFI\refind\refind_x64.efi
 ```
 
 ## Login
-Login as root, you may get some firmware warnings such as WiFi cards, press enter to dismiss for now then proceed to login  
+Login as root, you may get some firmware warnings such as Wi-Fi cards, press enter to dismiss for now then proceed to login  
 ```
 root
 enter password set earlier

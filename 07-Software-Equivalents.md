@@ -105,10 +105,10 @@ Icon=/home/wayner/webApps/iCloud-linux-x64/resources/app/icon.png
 Once the app is in the launcher you can right click the icon to move it to favourites   
 
 ### LibreOffice Writer
-Ubuntu comes preinstalled with LibreOffice Writer, a word processing app. The interface more closely resembles Microsoft Word than Apple Pages, however it can open `.pages` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.odt` files  
+Ubuntu comes pre-installed with LibreOffice Writer, a word processing app. The interface more closely resembles Microsoft Word than Apple Pages, however it can open `.pages` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.odt` files  
 
 ### LibreOffice Calc
-Ubuntu comes preinstalled with LibreOffice Calc, a spreadsheet app. The interface more closely resembles Microsoft Exel than Apple Number, however it can open `.numbers` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.ods` files  
+Ubuntu comes pre-installed with LibreOffice Calc, a spreadsheet app. The interface more closely resembles Microsoft Exel than Apple Number, however it can open `.numbers` files and will maintain the formatting reasonably well. Once opened files need to be saved as `.ods` files  
 
 ## Other Applications
 The table below lists other applications that I use on MacOS that are also supported on GNU/Linux with any notes that you might need for installing or using them   
@@ -118,6 +118,8 @@ The table below lists other applications that I use on MacOS that are also suppo
 |Gaming |Steam |
 |Social |Discord |
 |Image Manipulation |Gimp |
+|RPG map maker |Dungeondraft |
+|Media Player |VLC |
 
 ### Steam  
 First download the .deb installer package from [Steam](https://store.steampowered.com/about/) then run it from your home folder with the following command   

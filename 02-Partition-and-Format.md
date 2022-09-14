@@ -47,7 +47,7 @@ fdisk -l
 ## Create partitions
 The following process is based on my set up which consists of a 120GB SSD for the operating systems and a large separate HDD for all user data storage  
 
-If you have a bigger SSD you can increase the suggested size for the GNU/Linux partitions (I would not recommend a multi-boot if your SSD is smaller) and if you are only working with a single SDD or HDD, not two separate drives, then add one more partition at the end that you will use for user data  
+If you have a bigger SSD you can increase the suggested size for the GNU/Linux partitions (I would not recommend a multi-boot if your SSD is smaller) and if you are only working with a single SSD or HDD, not two separate drives, then add one more partition at the end that you will use for user data  
 
 It is important that there is a separate partition for UserData so that we can swap between distros and still access all our files  
 

@@ -1,6 +1,6 @@
 ## Objectives
 Enhance the our minimal Archlinux installation with wifi, a user account and some system utilities, all from the CLI
-- Set up WiFi
+- Set up Wi-Fi
 - Create a user account
 - Run your first update to Archlinux
 
@@ -8,12 +8,12 @@ Enhance the our minimal Archlinux installation with wifi, a user account and som
 - Make sure you are continuing from previous section:
 - Booted into Archlinux from your hard drive
 - Logged in as root
-- Connected to the internet via ethernet
+- Connected to the internet via Ethernet
 
 ----
 
 ## Post Installation Network Set up
-List device labels (e.g ethernet - enp0s25) check status and set to up if required  
+List device labels (e.g Ethernet - enp0s25) check status and set to up if required  
 ```
 ip link
 ip link set enp0s25 up
@@ -29,18 +29,18 @@ Reboot system and login as root again
 ```
 reboot
 ```
-List devices and their connection, this should show ethernet as green  
+List devices and their connection, this should show Ethernet as green  
 ```
 nmcli device
 ```
-Check for inet ip4 address on ethernet then ping as final test  
+Check for inet ip4 address on Ethernet then ping as final test  
 ```
 ip addr
 ping 8.8.8.8
 ctrl+c to exit ping
 ping bbc.com
 ```
-Add drivers for wifi card. This is optional, I had to do this for my laptop but didn't need to for my desktop. If the `nmcli device` command listed a wifi device such as wlan0 then you are all set for wifi drivers, skip down to the line 'Shutdown and restart'. List your pci devices, look for a network controller and identify your card  
+Add drivers for Wi-Fi card. This is optional, I had to do this for my laptop but didn't need to for my desktop. If the `nmcli device` command listed a Wi-Fi device such as wlan0 then you are all set for Wi-Fi drivers, skip down to the line 'Shutdown and restart'. List your pci devices, look for a network controller and identify your card  
 ```
 lspci
 ```
@@ -53,7 +53,7 @@ tar xjf broadcom-wl-6.30.163.46.tar.bz2
 b43-fwcutter -w "$FIRMWARE_INSTALL_DIR" broadcom-wl-6.30.163.46.wl_apsta.o
 rm broadcom-wl-6.30.163.46.*
 ```
-Shutdown and restart. List devices and their connection status (up / down), if required set WiFi to up and turn radio WiFi on  
+Shutdown and restart. List devices and their connection status (up / down), if required set Wi-Fi to up and turn radio Wi-Fi on  
 ```
 reboot
 ip link
@@ -62,7 +62,7 @@ nmcli radio wifi on
 ```
 
 ## Connect to WIFI Network
-Remove ethernet cable, then list available wifi networks  
+Remove Ethernet cable, then list available Wi-Fi networks  
 ```
 nmcli device wifi list
 ```

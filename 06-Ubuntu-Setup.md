@@ -12,7 +12,7 @@ Clean up and prepare our Ubuntu installation for migrating over to GNU/Linux as 
 ----
 
 ## Clean up desktop
-Open settings in the system menu, turn off natural scrolling in `Mouse & Touchpad` section then close settings. Right click desktop and click `Desktop Icons Settings` to open `Appearance` dialog  
+Open settings in the system menu, turn off natural scrolling in `Mouse & Touchpad` section then close settings. Right click desktop and click `Desktop Icons Settings` to open `Appearance` dialogue  
 - Choose `Dark theme`
 - Under Desktop Icons turn off `Show Personal folder`
 - Expand Configure dock behaviour and uncheck the `Include Unmounted Volumes` and `Include Network Volumes`
@@ -91,6 +91,13 @@ It is simply a case of moving all of your personal files to your Dropbox directo
 Note that on MacOS there may be files stored locally, on iCloud or both. Be sure to organise your files into a single location; the Dropbox folder. Obviously inside Dropbox you can organise files into the home folder subfolders we created above, Documents, Pictures etc.  
 
 _WARNING: Do not wipe or cease using MacOS until all files are available in Dropbox AND have uploaded to the Dropbox cloud_  
+
+## Updates
+Note that sometimes there can be an issue with the snap store and updates. To overcome this simply kill the snap store process and refresh with the commands below, then relaunch it from the Utilities menu   
+```
+sudo killall snap
+sudo snap refresh
+```
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/05-Install-Ubuntu) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/07-software-equivalents) >

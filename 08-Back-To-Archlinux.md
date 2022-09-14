@@ -1,27 +1,82 @@
 ## Objectives
 Make Archlinux useable beyond the command line and lay the foundation for 'ricing'   
-- Enable video and audio
+- Enable video card
 - Install a window manager
 - Launch window manager on boot up
 
 ## Prerequisites
 - Completed all previous sections
-- boot into Arch and check your network connection is still working
+- Booted into Arch and check your network connection is still working
 
 ----
 ## Update Arch
-If it has been sometime since you launched Archlinux there will likely be many updates as Archlinux is a rolling release. Update before moving on. If you have any problems updating you may need to clean your package cache and refresh your keys. Once done try updating again
+If it has been sometime since you launched Archlinux there will likely be many updates as Archlinux is a rolling release. Update before moving on. If you have any problems updating you may need to clean your package cache and update your archlinux-keyring. Once done try updating again
 ```
-doas pacman-key --refresh-keys
+doas pacman -S archlinux-keyring
 doas pacman -Sc
 doas pacman -Syu
 ```
 
 ## Enable Video
-First identify your graphics card and add appropriate drivers with the following command
+First identify your graphics card with the following command
 ```
 lshw -C video  
 ```
+Then search the [Archlinux Wiki](https://wiki.archlinux.org) for more information about the appropriate drivers for your card. For example, my current desktop has an Nvidia GTX1650 and requires the following packages to be installed   
+```
+doas pacman -S nvidia
+doas pacman -S nvidia-utils
+doas pacman -S lib32-nvidia-utils
+reboot
+```
+After installing the Nvidia driver your tty console might display at a lower resolution, to display the console at the native resolution of your monitor change the `/boot/efi/EFI/refind/refind.conf` file at around line 243   
+```
+use_graphics_for linux
+```
+Finally, install xorg group and xorg-xinit display server
+```
+doas pacman -S xorg xorg-xinit
+```
+
+## Add Window Manager
+Instead of a full desktop, we will run Archlinux with a lightweight window manager, i3wm. Specifically we will install a fork of i3wm that has the option to add rounded corners and gaps between the windows. We will install this from the Archlinux User Repositories, the AUR. First install git   
+```
+doas pacman -S git
+```
+Then create a `Builds` folder in your home directory, cd into it and clone the required repository
+```
+mkdir ~/Builds
+cd Builds
+git clone https://aur.archlinux.org/i3-gaps-rounded-git.git
+```
+Now move into the repo directory and run the `makepkg` command to build the package ready for installation. If you run into problems try updating Archlinux with `doas pacman -Syu` and run the `makepkg` command again   
+```
+cd i3-gaps-rounded-git
+makepkg -s -c PKGBUILD
+```
+Finally, install the package using pacman   
+```
+doas pacman -U <package_name-version-architecture>.pkg.tar.zst
+```
+To run updates on AUR packages see this [article](https://wiki.archlinux.org/title/Arch_User_Repository#Getting_started) in the Archlinux wiki.
+
+## Add a Terminal Emulator, App launcher and Browser
+Update your system and then install Alacritty terminal emulator, Rofi launcher and Firefox browser with the following commands. We will also install the d-menu and i3status packages that i3wm uses as default   
+```
+daos pacman -Syu
+doas pacman -S dmenu i3status
+doas pacman -S alacritty rofi firefox
+```
+
+## Initial Test
+Now it is time for an initial test. First reboot, then launch i3
+```
+reboot
+startx /usr/bin/i3
+```
+If i3wm launches you will be given the chance to create a config file, choose your preferred mod key and do this for the first launch, I prefer to use ALT as the default mod key. To test if Alacritty runs open a terminal window with the default key bind `alt-enter`   
+
+Now open a Firefox browser window using d-menu. Use the key bind `alt-d` to launch d-menu then type `firefox` and hit enter to launch it. You should have a browser window open next to the alacritty terminal window. You can use the mouse or `alt-left arrow` to move back to terminal window   
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/07-software-equivalents) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/09-rice-arch) >

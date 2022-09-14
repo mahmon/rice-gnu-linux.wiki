@@ -1,5 +1,5 @@
 ## Objectives
-By booting into Archlinux from a usb drive we can gain experience of the command line and be ready to prepare the system for partitioning and installation. Main aims:  
+By booting into Archlinux from a USB drive we can gain experience of the command line and be ready to prepare the system for partitioning and installation. Main aims:  
 - Boot to a live Archlinux environment
 - Connect to the internet via the command line
 
@@ -21,7 +21,7 @@ The page linked below gives instructions on how to create an Archlinux Installer
 Insert the USB, boot your PC and enter the bios. Disable secure boot and, if possible, set UEFI mode only; no hybrid CSM or legacy boot. Make sure that the USB has boot priority then exit bios  
 
 ## Set the console keyboard layout
-Once Archlinux launches, type a few special symbols such as @ and # to check you have the correct keyboard layout loaded. If not you can change it with the `loadkeys` command. For example to load a uk keyboard layout:  
+Once Archlinux launches, type a few special symbols such as @ and # to check you have the correct keyboard layout loaded. If not you can change it with the `loadkeys` command. For example to load a UK keyboard layout:  
 ```
 loadkeys uk
 ```
@@ -36,8 +36,8 @@ NOTE: The command `ls` will list the contents of the current working directory (
 clear
 ```
 
-## Connect to the internet via ethernet
-Follow this method if you have an ethernet cable which can reach your router, or see the [Wi-Fi alternative](#Wi-Fi-alternative) method below. Connect an ethernet cable to your PC and router. Check network card is listed and up  
+## Connect to the internet via Ethernet
+Follow this method if you have an ethernet cable which can reach your router, or see the [Wi-Fi alternative](#Wi-Fi-alternative) method below. Connect an Ethernet cable to your PC and router. Check network card is listed and up  
 ```
 ip link
 ```
@@ -56,7 +56,7 @@ ping google.com
 Exit ping utility with CTRL + C  
 
 ## Wi-Fi alternative
-Use the iwd command line program to connect to wifi. Launch with command `iwctl`  
+Use the iwd command line program to connect to Wi-Fi. Launch with command `iwctl`  
 ```
 iwctl
 ```
@@ -64,7 +64,7 @@ This will put you into iwd command mode, get the name of your Wi-Fi card first (
 ```
 device list
 ```
-NOTE: If no card ID is shown then the drivers for you card may not be included with the installation media and you will need to use the [Connect to the internet via ethernet](#Connect-to-the-internet-via-ethernet) method above. Once you have the card ID the following commands can be used to scan for your Wi-Fi network and then connect to it  
+NOTE: If no card ID is shown then the drivers for you card may not be included with the installation media and you will need to use the [Connect to the internet via Ethernet](#Connect-to-the-internet-via-ethernet) method above. Once you have the card ID the following commands can be used to scan for your Wi-Fi network and then connect to it  
 ```
 station <device> scan
 station <device> get-networks
