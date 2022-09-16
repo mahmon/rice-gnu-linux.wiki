@@ -78,5 +78,39 @@ If i3wm launches you will be given the chance to create a config file, choose yo
 
 Now open a Firefox browser window using d-menu. Use the key bind `alt-d` to launch d-menu then type `firefox` and hit enter to launch it. You should have a browser window open next to the alacritty terminal window. You can use the mouse or `alt-left arrow` to move back to terminal window   
 
+## Launch i3 at Login
+To set i3 to launch by default when you start Archlinux we need to alter the startx configuration file and then run that file after login on the console (boot back into Archlinux and launch i3 as above). First, copy the default `xinitrc` file and make initial changes to launch i3 with `startx` command
+```
+cp /etc/X11/xinit/xinitrc /home/<username>/.xinitrc
+vim ~/.xinitrc
+```
+Remove the last few lines that start twm, xterm and xclock and replace with the following
+```
+exec i3
+```
+Then, to automatically execute `startx` command on login edit your bash profile file
+```
+doas vim ~/.bash_profile
+```
+Simply add the following if statement to the end of the file, note that whitespace is important here
+```
+if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
+    exec startx
+fi
+```
+Finally, reboot and check that i3 launches
+```
+reboot
+```
+
+## Enable Audio
+Todo
+
+## Configure i3
+Todo
+
+## i3 Basics
+Todo
+
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/07-software-equivalents) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/09-rice-arch) >
