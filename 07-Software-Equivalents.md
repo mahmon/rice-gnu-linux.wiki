@@ -156,7 +156,6 @@ GNU Image Manipulation Program is a free open source program with much of the sa
 I use this app for drawing maps for D&D games. Once purchased from their site, [Dungeondraft](https://dungeondraft.net/), Download the .deb package from your account at [Humble Bundle](https://www.humblebundle.com/) then install it from the command line with the following command   
 ```
 sudo apt install ./Downloads/Dungeondraft-*.deb
-
 ```
 Open via the Applications menu or right click and add to favourites   
 

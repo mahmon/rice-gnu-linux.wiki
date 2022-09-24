@@ -95,8 +95,8 @@ _WARNING: Do not wipe or cease using MacOS until all files are available in Drop
 ## Updates
 Note that sometimes there can be an issue with the snap store and updates. To overcome this simply kill the snap store process and refresh with the commands below, then relaunch it from the Utilities menu   
 ```
-sudo killall snap
-sudo snap refresh
+sudo killall snap-store
+sudo snap refresh snap-store
 ```
 
 ----

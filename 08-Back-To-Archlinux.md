@@ -104,7 +104,37 @@ reboot
 ```
 
 ## Enable Audio
-Todo
+At this stage we will enable a single audio output source, in this case the HDMI socket of my graphics card, later we will use `pulseaudio` to manage this and other sources such as the headphone jack. First add ALSA utilities and firmware
+```
+doas pacman -S alsa-utils alsa-firmware
+```
+By default ALSA may have channels muted, use the command `alsamixer` to visually check levels and unmute channels. There maybe be more than one card, use F6 to check. Use arrows to adjust channel and volume, and the M key to toggle mute on a channel. ESC will close Alsamixer. Next, display all sound card details to get card number and device number
+```
+aplay -l 
+```
+To test audio on a specific card / device pairing use the `speaker-test` using the `-D` flag to specify a device. Note that first digit is the card number and the second digit is the device. The flag `-c2` is telling the test to run on 2 channels; stereo speakers
+```
+speaker-test -D plughw:1,7 -c2
+```
+NOTE: you will probably have an analog pairing for your headphone jack (0,0 for example) and a separate digital pairing for your HDMI port. Play around with the values of plughw: above until you get sound out of where you want it. Finally make an `.asoundrc` config file to default sound output to the pairing that worked in your speaker test. Note the names of my monitor and graphics card will need to be changed for your set up.
+```
+vim ~/.asoundrc
+
+pcm.LGMonitorHDMI {
+    type hw
+    card NVidia
+    device 7
+}
+
+pcm.!default {
+    type plug
+    slave.pcm "LGMonitorHDMI"
+}
+```
+You should now be able to run the `speaker-test` without needing to specify the device
+```
+speaker-test -c2
+```
 
 ## Configure i3
 Todo
