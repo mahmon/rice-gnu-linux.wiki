@@ -138,7 +138,34 @@ speaker-test -c2
 NOTE: We will add a more sophisticated set up later to allow headphones hot plug and volume control
 
 ## Configure i3   
-Todo
+Open a terminal in i3 with `ALT+ENTER`, note that to quit any window is `ALT+SHIFT+Q`. In the terminal type various special characters to check you have a the correct keyboard layout / correct keymaps. If not you may have to create a keyboard config file using the localectl command. See [this article](https://wiki.archlinux.org/title/Xorg/Keyboard_configuration) if you need to make changes   
+
+Now create a key binding for rofi so you can then use `mod+d` to launch rofi instead of d-menu
+```
+vim ~/.config/i3/config
+alter the dmenu line to the following:
+bindsym $mod+d exec —-no-startup-id “rofi -modi drun, run -show drun”
+```
+Reload i3 with the keybind `ALT+SHIFT+R` and then launch rofi with `ALT+D`. Assuming all works you can now use rofi to launch applications and you can remove dmenu   
+```
+doas pacman -R dmenu
+```
+Then, comment out the lines for changing layout to stacked or tabbed, as it does not look good with gaps and rounded corners set up
+```
+vim ~/.config/i3/config
+# bindsym $mod+s layout stacking
+# bindsym $mod+w layout tabbed
+```
+Finally add gaps and rounded corners   
+```
+vim ~/.config/i3/config
+# Add the following to the end of the file
+for_window [class="^.*"] border pixel 0 
+gaps inner 10
+gaps outer 10
+border_radius 8
+```
+Press `ALT+SHIFT+R` to reload i3, gaps and rounded corners should be present. Adjust the values to what you think looks best. Note that things will not look too pretty at this stage but we will fix that later when we rice   
 
 ## i3 Basics   
 Todo
