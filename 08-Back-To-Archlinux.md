@@ -1,15 +1,15 @@
-## Objectives
+##Objectives
 Make Archlinux useable beyond the command line and lay the foundation for 'ricing'   
 - Enable video card
 - Install a window manager
 - Launch window manager on boot up
 
-## Prerequisites
+##Prerequisites
 - Completed all previous sections
 - Booted into Arch and check your network connection is still working
 
 ----
-## Update Arch
+##Update Arch
 If it has been sometime since you launched Archlinux there will likely be many updates as Archlinux is a rolling release. Update before moving on. If you have any problems updating you may need to clean your package cache and update your archlinux-keyring. Once done try updating again
 ```
 doas pacman -S archlinux-keyring
@@ -17,7 +17,7 @@ doas pacman -Sc
 doas pacman -Syu
 ```
 
-## Enable Video
+##Enable Video
 First identify your graphics card with the following command
 ```
 lshw -C video  
@@ -38,7 +38,7 @@ Finally, install xorg group and xorg-xinit display server
 doas pacman -S xorg xorg-xinit
 ```
 
-## Add Window Manager
+##Add Window Manager
 Instead of a full desktop, we will run Archlinux with a lightweight window manager, i3wm. Specifically we will install a fork of i3wm that has the option to add rounded corners and gaps between the windows. We will install this from the Archlinux User Repositories, the AUR. First install git   
 ```
 doas pacman -S git
@@ -60,7 +60,7 @@ doas pacman -U <package_name-version-architecture>.pkg.tar.zst
 ```
 To run updates on AUR packages see this [article](https://wiki.archlinux.org/title/Arch_User_Repository#Getting_started) in the Archlinux wiki.
 
-## Add a Terminal Emulator, App launcher and Browser
+##Add a Terminal Emulator, App launcher and Browser
 Update your system and then install Alacritty terminal emulator, Rofi launcher and Firefox browser with the following commands. We will also install the d-menu and i3status packages that i3wm uses as default   
 ```
 daos pacman -Syu
@@ -68,7 +68,7 @@ doas pacman -S dmenu i3status
 doas pacman -S alacritty rofi firefox
 ```
 
-## Initial Test
+##Initial Test
 Now it is time for an initial test. First reboot, then launch i3
 ```
 reboot
@@ -78,7 +78,7 @@ If i3wm launches you will be given the chance to create a config file, choose yo
 
 Now open a Firefox browser window using d-menu. Use the key bind `alt-d` to launch d-menu then type `firefox` and hit enter to launch it. You should have a browser window open next to the alacritty terminal window. You can use the mouse or `alt-left arrow` to move back to terminal window   
 
-## Launch i3 at Login
+##Launch i3 at Login
 To set i3 to launch by default when you start Archlinux we need to alter the startx configuration file and then run that file after login on the console (boot back into Archlinux and launch i3 as above). First, copy the default `xinitrc` file and make initial changes to launch i3 with `startx` command
 ```
 cp /etc/X11/xinit/xinitrc /home/<username>/.xinitrc
@@ -103,7 +103,7 @@ Finally, reboot and check that i3 launches
 reboot
 ```
 
-## Enable Audio
+##Enable Audio
 At this stage we will enable a single audio output source, in this case the HDMI socket of my graphics card, later we will use `pulseaudio` to manage this and other sources such as the headphone jack. First add ALSA utilities and firmware
 ```
 doas pacman -S alsa-utils alsa-firmware
@@ -116,7 +116,7 @@ To test audio on a specific card / device pairing use the `speaker-test` using t
 ```
 speaker-test -D plughw:1,7 -c2
 ```
-NOTE: you will probably have an analog pairing for your headphone jack (0,0 for example) and a separate digital pairing for your HDMI port. Play around with the values of plughw: above until you get sound out of where you want it. Finally make an `.asoundrc` config file to default sound output to the pairing that worked in your speaker test. Note the names of my monitor and graphics card will need to be changed for your set up.
+NOTE: You will probably have an analog pairing for your headphone jack `0,0 for example` and a separate digital pairing for your HDMI port. Play around with the values of `plughw:` above until you get sound out of where you want it. Finally make an `.asoundrc` config file to default sound output to the pairing that worked in your speaker test. Note the names of my monitor and graphics card will need to be changed for your set up.
 ```
 vim ~/.asoundrc
 
@@ -135,11 +135,12 @@ You should now be able to run the `speaker-test` without needing to specify the 
 ```
 speaker-test -c2
 ```
+NOTE: We will add a more sophisticated set up later to allow headphones hot plug and volume control
 
-## Configure i3
+##Configure i3
 Todo
 
-## i3 Basics
+##i3 Basics
 Todo
 
 ----
