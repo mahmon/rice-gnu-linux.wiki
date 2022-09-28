@@ -167,8 +167,42 @@ border_radius 8
 ```
 Press `ALT+SHIFT+R` to reload i3, gaps and rounded corners should be present. Adjust the values to what you think looks best. Note that things will not look too pretty at this stage but we will fix that later when we rice   
 
-## i3 Basics   
-Todo
+## i3 Commands   
+Assuming that ALT is the MOD key, the following keyboard shortcuts are some of the most useful. The full cheatsheet can be found [here](https://i3wm.org/docs/refcard.html)   
+
+**Basics**
+- `ALT + ENTER` > Launch a new window with a terminal in it   
+- `ALT + v` > Set container to vertical split to place next window underneath the preceding one   
+- `ALT + h` > Set container to horizontal split to place next window next to the preceding one   
+
+**Launch and Quit**
+- `ALT + d` > Open `Rofi`   
+  - Type name of app to launch and press enter   
+  - Or hit `ESC` to close `Rofi`   
+- `ALT + SHIFT + Q` > Quit the focused window and application   
+
+**Move Windows**
+- `ALT + arrow keys` > Shift focus up down left right
+  - Focus also shifts automatically to a window if the mouse pointer moves into it
+- `ALT + SHIFT + arrow keys` > Move the focused window up down left right   
+- `ALT + SHIFT + SPACE` > Toggle floating window mode 
+- `ALT + SHIFT + arrow keys` > Move floating window up down left right
+  - `ALT + Left click and drag` can also be used to move a floating window
+
+**Resize Windows**
+- `ALT + f` > Toggle focused window fullscreen, works on floating and docked windows
+- `ALT + r` > Enter resize mode   
+- `arrow keys` > Resize the focused window
+  - Works on floating and docked windows
+  
+**Workspaces**
+- `ALT + 0-9` > Switch to another workspace   
+- `ALT + SHIFT + 0-9` > Moved focused window to another workspace   
+
+To shutdown the system, open a terminal and issue the following command
+```
+poweroff 
+```
 
 ----
 < [previous](https://github.com/mahmon/rice-gnu-linux/wiki/07-software-equivalents) | [next](https://github.com/mahmon/rice-gnu-linux/wiki/09-rice-arch) >
