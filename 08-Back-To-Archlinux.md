@@ -161,9 +161,9 @@ Finally add gaps and rounded corners
 vim ~/.config/i3/config
 # Add the following to the end of the file
 for_window [class="^.*"] border pixel 0 
-gaps inner 10
-gaps outer 10
-border_radius 8
+gaps inner 24
+gaps outer 12
+border_radius 4
 ```
 Press `ALT+SHIFT+R` to reload i3, gaps and rounded corners should be present. Adjust the values to what you think looks best. Note that things will not look too pretty at this stage but we will fix that later when we rice   
 
