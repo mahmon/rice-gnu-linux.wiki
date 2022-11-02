@@ -95,12 +95,6 @@ If you do nothing else, on the next boot rEFInd will use the default banner. To 
 - rename it to `refind_bg.png`
 - place it in the refind folder `/boot/efi/EFI/refind/`
 
-Alternatively use my image from this repo, installing it from the CLI in Archlinux. Download the image and move it to `/boot/efi/EFI/refind/` from your home folder. You will get a warning when using the `mv` command that it failed to preserve ownership, you can ignore this warning, the file has been moved but now marked as owned by root  
-```
-wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/wallpapers/refind_bg.png
-doas mv refind_bg.png /boot/efi/EFI/refind
-```
-
 ## Clean up rEFInd menu
 To make Archlinux and Ubuntu boot in a quiet clean way with minimal console log message we can add custom menu entries. Use vim to adjust the file `/boot/efi/EFI/refind/refind.conf`:  
 ```
