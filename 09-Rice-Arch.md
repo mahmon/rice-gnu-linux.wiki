@@ -15,6 +15,11 @@ It can be useful to store your wallpapers and config files in a github repo for 
 doas pacman -S github-cli
 gh auth login
 ```
+run the following commands to store your email and name before running any commits
+```
+git config --global user.email "your@email.com"
+git config --global user.name "yourusername"
+```
 
 ## Add Wallpaper
 Make directories for downloads and Wallpapers and install 'feh'. Use `ALT+Enter` to launch a terminal window   
@@ -110,14 +115,14 @@ In the `bar {}` section at the bottom of the config file, set variables for colo
 set $bar-bg	    #00000090
 set $separator	#ffffff
 set $bar-text	#eeeeee
-set $foc-wksp	#cf0a0a
+set $foc-wksp	#00a2ff
 set $inact-wksp	#00000090
-set $urg-wksp	#1793do90
+set $urg-wksp	#ff004490
 
 bar {
     status_command i3status
 	position top
-	height 25
+	height 28
 	i3bar_command i3bar --transparency
 	colors {
 		background  $bg-bar
@@ -144,15 +149,17 @@ Reload i3 with `ALT + SHIFT + R`. Copy the default i3Blocks config file to use f
 mkdir .config/i3blocks
 cp /etc/i3blocks.conf ~/.config/i3blocks/config
 ```
-Use vim to delete all default blocks and set separator values
+Use vim to delete all default blocks and set global values
 ```
 vim ~/.config/i3blocks/config
 separator=false
 separator_block_width=0
+icocol=#ffbf00
+markup=pango
 ```
 
 ## Arch Logo Shutdown Block
-Add the Archlinux logo to the bar and use it to create a shutdown menu. Install the aur logo font (remember to cd into repo before making)
+Add the Archlinux logo to the bar and use it to launch a shutdown menu. Install the logo font from the AUR (remember to cd into repo before making)
 ```
 cd ~/Builds
 git clone https://aur.archlinux.org/ttf-font-logos.git
@@ -163,31 +170,102 @@ Install LibreOffice with `doas pacman -S libreoffice-still`. Launch libre office
 ```
 [Arch Logo]
 full_text=<span font_family='font-logos'> X </span>
+color=#00a2ff
 command=scripts/shutdown_menu
-markup=pango
-color=#1793d0
 interval=0
 ```
+Make a directory to store i3Blocks scripts in, copy the `shutdown_menu` script from my repo and make it executable
+```
+mkdir ~/.config/i3blocks/scripts
+cd ~/.config/i3blocks/scripts
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/i3blocks/scripts/shutdown_menu
+chmod +x shutdown_menu
+cd ~
+```
+Reload i3 and the Archlinux logo should now be clickable and produce a small rofi menu that can be used to reboot, shutdown etc. Later we will style ROFI to make this look better
 
+## i3Blocks Username and Time
+Add your full name to your user in the comment section
+```
+doas usermod -c "Full Name" <username>
+```
+Add the following to the i3Blocks config file above the previous code block
+```
+[User]
+command=scripts/user
+interval=once
+```
+Copy the `user` script from my repo and make it executable
+```
+cd ~/.config/i3blocks/scripts
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/i3blocks/scripts/user
+chmod +x user
+```
+Add the following to the i3Blocks config file above the previous code block
+```
+[Time]
+command=scripts/time
+interval=1
+```
+Copy the `time` script from my repo and make it executable
+```
+cd ~/.config/i3blocks/scripts
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/i3blocks/scripts/time
+chmod +x time
+```
 
-
-
-Copy ‘shutdown_menu’ script from i3blocks/scripts in the repo and make executable
-# mkdir ~/.config/i3blocks/scripts
-# cp ~/GitRepos/arch-riced/i3blocks/shutdown_menu ~/.config/i3blocks/scripts
-# chmod +x ~/.config/i3blocks/scripts/shutdown_menu
-
-Copy i3blocks config file from git repo to enable all blocks
-# cp ~/GitRepos/arch-riced/i3blocks/config ~/.config/i3blocks/config
-
-If not done already, copy i3 config file from git repo to enable key bind signals
-# cp ~/GitRepos/arch-riced/i3/config ~/.config/i3/config
-
-
-
-
+## i3Blocks WiFi, Focused Window and Arch Updates
+For wifi status first Install iw
+```
+doas pacman -S iw
+```
+Add the following to the i3Blocks config file above the previous code block
+```
+[Wifi]
+command=scripts/wifi
+interval=10
+```
+Copy the `wifi` script from my repo and make it executable
+```
+cd ~/.config/i3blocks/scripts
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/i3blocks/scripts/wifi
+chmod +x wifi
+```
+For focused window first Install xdotool
+```
+doas pacman -S xdotool
+```
+Add the following to the i3Blocks config file above the previous code block
+```
+[Active-Window]
+command=scripts/window
+interval=repeat
+```
+Copy the `window` script from my repo and make it executable
+```
+cd ~/.config/i3blocks/scripts
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/i3blocks/scripts/window
+chmod +x window
+```
+For arch updates first Install pacman-contrib
+```
+pacman -S pacman-contrib
+```
+Add the following to the i3Blocks config file just above the Arch Logo code block
+```
+[Num-Updates]
+command=scripts/updates
+interval=1800
+```
+Copy the `updates` script from my repo and make it executable
+```
+cd ~/.config/i3blocks/scripts
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/i3blocks/scripts/updates
+chmod +x updates
+```
 
 ## Todo
+Carry on from page 42 of my notes
 - clean up config files
 - store them in the repo
 
