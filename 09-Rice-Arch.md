@@ -264,8 +264,39 @@ wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-config
 chmod +x updates
 ```
 
+## System Font
+Change system font to Yosemite San Francisco. First install ‘lxappearance’ package
+```
+pacman -S lxappearance
+```
+Run via ROFI and increase text size by one and apply to generate the following configs:
+```
+.gtkrc-2.0
+.config/gtk-3.0/settings.ini
+```
+Use Vim to change font value manually in both files to `System San Francisco Display Regular 10`
+
+## GTK Theme, Icons and Cursors
+Clone two AUR packages into the builds directory
+```
+cd Builds
+git clone https://aur.archlinux.org/orchis-theme.git
+git clone https://aur.archlinux.org/paper-icon-theme.git
+```
+cd into each package directory, make package with -s and -c flags and install with pacman
+```
+makepkg -s -c PKGBUILD
+pacman -U <package_name-version-architecture>.pkg.tar.zst
+```
+Open LXAppearance and make the following changes
+- on the Widget tab select Orchis-Dark
+- on the Icon Theme tab select Paper
+- on the Mouse Cursor tab select Paper
+- on the Font tab    enable antialiasing and hinting
+- on the Other tab toolbar text only, uncheck images on buttons and menus
+
 ## Todo
-Carry on from page 42 of my notes
+Carry on from bottom of page 43 of my notes
 - clean up config files
 - store them in the repo
 
