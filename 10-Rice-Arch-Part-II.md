@@ -161,8 +161,54 @@ bindsym $mod+d exec --no-startup-id "rofi -show drun -show-icons"
 ```
 Finally, to clean up the drun menu and remove items, look for .desktop files in `/usr/share/applications`. For each item your want to remove from menu, open .desktop with doas vim and add `NoDisplay=true`
 
+## Style Vim and Alacritty
+For Vim, turn on syntax highlighting, allow paste in insert mode, show line numbers, show line and column numbers, and reduce default tab stops to 4 spaces, use vim to edit your vim config file `~/.vimrc` as follows
+```
+"Turn on Syntax highlighting:
+syntax on
+"Set line number colour to grey:
+hi LineNr ctermfg=Grey
+"Allow cust and paste in insert mode with CTRL+SHIFT+V:
+set paste
+"Show line numbers
+set number
+"Show line and column number bottom right:
+set ruler
+"Set tab stops to 4 spaces:
+set tabstop=4
+```
+For Alacritty, first install the Meslo font from the AUR. As above with other AUR packages, once cloned cd into the repo use `makepkg -s -c PKGBUILD` to build the package and then install with pacman using the -U flag
+```
+cd ~/Builds
+git clone https://aur.archlinux.org/ttf-meslo.git
+```
+Then create a directory and copy the `alacritty.yml` file from my git repo. Adjust colours and fonts to suit your theme and tastes
+```
+mkdir ~/.config/alacritty/
+cd ~/.config/alacritty/
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/alacritty/alacritty.yml
+```
+
+# i3Lock 
+Install AUR package i3lock-color
+```
+cd ~/Builds
+git clone https://aur.archlinux.org/ttf-meslo.git
+```
+Make a directory and copy i3lock script from Git repo, make executable, and customise to suit your theme
+```
+mkdir ~/.config/i3lock_script
+cd ~/.config/i3lock_script
+wget https://raw.githubusercontent.com/mahmon/rice-gnu-linux/main/scripts-configs/i3lock/i3lock_script
+chmod +x i3lock_script
+```
+Finally, add a keybind in the i3 config file to allow you lock your screen with `ALT+SHIFT+X`
+```
+bindsym $mode+Shift+x exec --no-startup-id ~/.config/i3lock/i3lock_script
+```
+
 ## Todo
-Carry on from top of page 44 of my notes
+Carry on from middle of page 45 of my notes
 - clean up config files
 - store them in the repo
 
